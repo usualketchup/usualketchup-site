@@ -1,0 +1,31 @@
+{
+  "updated": "[MONTH YEAR]",
+  "headline": { "before": "Partner with a builder who shows ", "accent": "the real numbers." },
+  "pitch": "I'm Ujwal. I build products at the intersection of AI, money and psychology, and I ship them solo. My audience follows along because I show what works, what fails and what it costs.",
+  "pdfUrl": "#",
+  "statsAsOf": "Last 30 days · [DATE]",
+  "platforms": [
+    { "name": "TikTok", "handle": "@usualketchup", "value": "[N]", "detail": "followers · [N] avg views" },
+    { "name": "Instagram", "handle": "@ujwal.builds", "value": "[N]", "detail": "followers · [N]% engagement" },
+    { "name": "Threads", "handle": "@usualketchup", "value": "[N]", "detail": "followers · [N] avg replies" },
+    { "name": "YouTube", "handle": "@usualketchup", "value": "Soon", "detail": "long-form launching [MONTH]", "muted": true }
+  ],
+  "audience": [
+    { "label": "Age 18–34", "value": "[N]%" },
+    { "label": "United States", "value": "[N]%" },
+    { "label": "Top interests", "value": "[Investing, startups, AI tools]" }
+  ],
+  "pillars": [
+    { "title": "Build in public", "detail": "Shipping solo, with the real numbers." },
+    { "title": "How money works", "detail": "Systems, markets and incentives. Contrarian, never partisan." },
+    { "title": "Founder psychology", "detail": "The mental side of building and deciding." }
+  ],
+  "packages": [
+    { "kicker": "Short-form", "name": "Integrated video", "detail": "One TikTok or Reel where your product is part of the build, not an ad break.", "price": "from [PRICE]" },
+    { "kicker": "Most booked", "name": "Build series", "detail": "3–4 posts across platforms showing your tool used in a real project, start to finish.", "price": "from [PRICE]", "highlight": true },
+    { "kicker": "Long-term", "name": "Ambassador", "detail": "A monthly retainer and a placement in my tool stack and on this site.", "price": "from [PRICE]/mo" }
+  ],
+  "brandSafety": "I argue ideas, never people. No partisan politics. Finance content always says it is not financial advice. I only promote what I've actually used.",
+  "pastPartners": "[Logos, or \"Founding partner slots open\"]",
+  "responseTime": "Reply within 48 hours."
+}

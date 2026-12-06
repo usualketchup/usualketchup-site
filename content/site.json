@@ -1,0 +1,25 @@
+{
+  "name": "Ujwal",
+  "handle": "usualketchup",
+  "eyebrow": "Ujwal · Solo founder · California",
+  "headline": {
+    "before": "I build products where ",
+    "accent1": "AI, money",
+    "middle": " and ",
+    "accent2": "psychology",
+    "after": " meet. And I ship them solo."
+  },
+  "intro": "Cognitive science by training, builder by habit. Games that teach business, tools that test trading ideas, and systems that run on real numbers.",
+  "email": "[partnerships@yourdomain]",
+  "socials": [
+    { "label": "TikTok", "url": "https://www.tiktok.com/@usualketchup" },
+    { "label": "Instagram · ujwal.builds", "url": "https://www.instagram.com/ujwal.builds" },
+    { "label": "Threads", "url": "https://www.threads.net/@usualketchup" },
+    { "label": "GitHub", "url": "https://github.com/usualketchup" }
+  ],
+  "latestLog": {
+    "label": "Build log · latest",
+    "title": "[Week N]: what shipped, what broke, the real numbers",
+    "url": "#"
+  }
+}

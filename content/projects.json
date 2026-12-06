@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "venture-odyssey",
+    "name": "Venture Odyssey",
+    "tag": "Psychology × Money",
+    "summary": "A business-building RPG. You learn how companies actually survive by running one, one decision at a time.",
+    "image": null,
+    "imageLabel": "[GAME SCREENSHOT]",
+    "featured": true,
+    "finance": false,
+    "problem": "[What problem does this solve, and for whom?]",
+    "built": "[What you built: stack, key features, the hardest part.]",
+    "numbers": "[Real numbers: players, sessions, revenue, time to build.]",
+    "learned": "[What you learned, including what failed.]",
+    "links": []
+  },
+  {
+    "slug": "maelstrom",
+    "name": "Maelstrom",
+    "tag": "AI × Money",
+    "summary": "Backtesting for retail traders. Test an idea against history before you put money on it.",
+    "image": null,
+    "imageLabel": "[BACKTEST CHART]",
+    "featured": true,
+    "finance": true,
+    "problem": "[What problem does this solve, and for whom?]",
+    "built": "[What you built: stack, key features, the hardest part.]",
+    "numbers": "[Real numbers: users, backtests run, revenue.]",
+    "learned": "[What you learned, including what failed.]",
+    "links": []
+  },
+  {
+    "slug": "momentum-system",
+    "name": "Momentum system",
+    "tag": "Systems × Money",
+    "summary": "A rules-based momentum trading system, documented with real results.",
+    "image": null,
+    "imageLabel": "[EQUITY CURVE]",
+    "featured": true,
+    "finance": true,
+    "problem": "[Why a rules-based system, and what it is meant to do.]",
+    "built": "[The rules at a high level, data sources, tooling.]",
+    "numbers": "[Results, drawdowns, time period.]",
+    "learned": "[What you learned, including what failed.]",
+    "links": []
+  },
+  {
+    "slug": "overlord-chaos",
+    "name": "Overlord Chaos",
+    "tag": "Game",
+    "summary": "A kitten game. Side project, pure fun.",
+    "image": null,
+    "imageLabel": "[GAME ART]",
+    "featured": false,
+    "finance": false,
+    "problem": "",
+    "built": "",
+    "numbers": "",
+    "learned": "",
+    "links": []
+  }
+]
