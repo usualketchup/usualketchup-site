@@ -34,6 +34,7 @@ export default async function CaseStudy({ params }: Props) {
         <Link href="/#work" className="label muted">← All work</Link>
         <div className="tag">{p.tag}</div>
         <h1>{p.name}</h1>
+        {p.stat && <div className="stat-line" style={{ fontSize: 15 }}>{p.stat}</div>}
         <p>{p.summary}</p>
         {p.finance && (
           <div className="nfa">Educational content only. Not financial advice. Past performance does not predict future results.</div>

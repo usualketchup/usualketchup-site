@@ -49,6 +49,7 @@ export default function Home() {
               </div>
               <div className="tag">{p.tag}</div>
               <h3>{p.name}</h3>
+              {p.stat && <div className="stat-line">{p.stat}</div>}
               <p>
                 {p.summary}
                 {p.finance ? " Not financial advice." : ""}

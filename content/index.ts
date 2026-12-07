@@ -5,6 +5,7 @@ export type Project = {
   name: string;
   tag: string;
   status: string;
+  stat: string;
   summary: string;
   image: string | null;
   imagePosition?: string;

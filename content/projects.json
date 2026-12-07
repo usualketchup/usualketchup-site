@@ -23,12 +23,13 @@
     ],
     "featured": true,
     "finance": false,
-    "problem": "[What problem does this solve, and for whom?]",
-    "built": "[What you built: stack, key features, the hardest part.]",
-    "numbers": "[Real numbers: players, sessions, revenue, time to build.]",
-    "learned": "[What you learned, including what failed.]",
+    "problem": "Most first-time founders don't stall for lack of an idea. They stall between steps, because nobody tells them what to do next. I hit that wall with my own business idea. Venture Odyssey is for first-time entrepreneurs aged 18 to 35 who grew up gaming: it turns building a business into a questline, one clear next step at a time.",
+    "built": "You describe your idea, and Venture Odyssey places it in a stage of business growth. From there it builds a questline tailored to your business model and structure, mixed with pre-built quests every founder needs, like talking to real customers before building anything. Each quest has a goal, concrete steps and a takeaway that feeds the next chapter. The hardest design problem was keeping the mobile experience true to the original vision as the app grew.",
+    "numbers": "Built in about two months. 15+ sign-ups and 100+ quests completed by users so far.",
+    "learned": "How much of a real product is invisible. Most of the work was backend: keeping user data secure and getting everything to pass its tests in production. The quest map is what people see. What makes it trustworthy is underneath.",
     "links": [],
-    "imagePosition": "left top"
+    "imagePosition": "left top",
+    "stat": "100+ quests completed"
   },
   {
     "slug": "maelstrom",
@@ -62,16 +63,17 @@
     ],
     "featured": true,
     "finance": true,
-    "problem": "[What problem does this solve, and for whom?]",
-    "built": "[What you built: stack, key features, the hardest part.]",
-    "numbers": "[Real numbers: users, backtests run, revenue.]",
-    "learned": "[What you learned, including what failed.]",
+    "problem": "Too many retail traders act on a hunch instead of evidence. I wanted to test intraday strategies before risking money, and I couldn't find a tool online that did intraday strategy testing well. So I built one. Maelstrom's rule is simple: review the trading day before risking the next one.",
+    "built": "A research terminal in four parts. Daily Review compares your morning read with what the session actually did. Scanner ranks historical candidates worth reviewing. Strategy Desk is the core: pick a strategy, set your assumptions, run a historical simulation and get baseline stats (trades, expectancy, profit factor, drawdown, data quality and costs) to see whether an edge holds up. Runs keeps a ledger of every simulation. A coach explains each review in plain English. Today it runs on a deterministic rules system, so its explanations are consistent and auditable, and it will take on more nuanced reads over time. React front end, market data from Massive, hosted on Render.",
+    "numbers": "12 users so far, 2 of them paying.",
+    "learned": "Where to draw the line. Maelstrom is review-only on purpose: live trade signals bring legal and regulatory costs that don't make sense at this stage. Until it grows, the product stays focused on evidence, not signals, and says so on every screen.",
     "links": [
       {
         "label": "Visit Maelstrom",
         "url": "https://maelstrom-site.onrender.com"
       }
-    ]
+    ],
+    "stat": "12 users · 2 paying"
   },
   {
     "slug": "overlord-chaos",
@@ -91,11 +93,12 @@
     ],
     "featured": true,
     "finance": false,
-    "problem": "[Why a kitten game about money? What is the idea?]",
-    "built": "[What you built: engine, art pipeline, core loop.]",
-    "numbers": "[Real numbers: downloads, players, retention.]",
-    "learned": "[What you learned, including what failed.]",
-    "links": []
+    "problem": "A lighter side project: an idle game where a kitten overlord collects chaos by toppling the world economy.",
+    "built": "Tap through quests, earn in-game currency and spend it on items to grow your cat empire.",
+    "numbers": "",
+    "learned": "",
+    "links": [],
+    "stat": ""
   },
   {
     "slug": "momentum-system",
@@ -112,6 +115,7 @@
     "built": "",
     "numbers": "",
     "learned": "",
-    "links": []
+    "links": [],
+    "stat": ""
   }
 ]
