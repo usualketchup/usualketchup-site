@@ -27,7 +27,12 @@
     "built": "You describe your idea, and Venture Odyssey places it in a stage of business growth. From there it builds a questline tailored to your business model and structure, mixed with pre-built quests every founder needs, like talking to real customers before building anything. Each quest has a goal, concrete steps and a takeaway that feeds the next chapter. The hardest design problem was keeping the mobile experience true to the original vision as the app grew.",
     "numbers": "Built in about two months. 15+ sign-ups and 100+ quests completed by users so far.",
     "learned": "How much of a real product is invisible. Most of the work was backend: keeping user data secure and getting everything to pass its tests in production. The quest map is what people see. What makes it trustworthy is underneath.",
-    "links": [],
+    "links": [
+      {
+        "label": "Play Venture Odyssey",
+        "url": "https://playventureodyssey.com"
+      }
+    ],
     "imagePosition": "left top",
     "stat": "100+ quests completed"
   },
