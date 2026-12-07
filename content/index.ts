@@ -4,9 +4,12 @@ export type Project = {
   slug: string;
   name: string;
   tag: string;
+  status: string;
   summary: string;
   image: string | null;
+  imagePosition?: string;
   imageLabel: string;
+  gallery: { src: string; alt: string; portrait?: boolean }[];
   featured: boolean;
   finance: boolean;
   problem: string;

@@ -40,7 +40,12 @@ export default function Home() {
           {featured.map((p) => (
             <Link key={p.slug} href={`/work/${p.slug}`} className="card">
               <div className="shot">
-                {p.image ? <img src={p.image} alt={`${p.name} screenshot`} /> : p.imageLabel}
+                {p.image ? (
+                  <img src={p.image} alt={`${p.name} screenshot`} style={{ objectPosition: p.imagePosition ?? "top center" }} />
+                ) : (
+                  p.imageLabel
+                )}
+                <span className={`badge${p.status === "Live" ? "" : " wip"}`}>{p.status}</span>
               </div>
               <div className="tag">{p.tag}</div>
               <h3>{p.name}</h3>

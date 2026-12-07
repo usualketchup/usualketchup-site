@@ -12,10 +12,26 @@
   "intro": "Cognitive science by training, builder by habit. Games that teach business, tools that test trading ideas, and systems that run on real numbers.",
   "email": "[partnerships@yourdomain]",
   "socials": [
-    { "label": "TikTok", "url": "https://www.tiktok.com/@usualketchup" },
-    { "label": "Instagram · ujwal.builds", "url": "https://www.instagram.com/ujwal.builds" },
-    { "label": "Threads", "url": "https://www.threads.net/@usualketchup" },
-    { "label": "GitHub", "url": "https://github.com/usualketchup" }
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@usualketchup"
+    },
+    {
+      "label": "Instagram · ujwal.builds",
+      "url": "https://www.instagram.com/ujwal.builds/"
+    },
+    {
+      "label": "Threads",
+      "url": "https://www.threads.com/@usualketchup"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/usualketchup"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/usualketchup"
+    }
   ],
   "latestLog": {
     "label": "Build log · latest",

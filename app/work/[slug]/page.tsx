@@ -30,7 +30,7 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <div className="wrap">
       <Nav />
-      <article className="case">
+      <article className={`case${p.gallery.length ? " has-gallery" : ""}`}>
         <Link href="/#work" className="label muted">← All work</Link>
         <div className="tag">{p.tag}</div>
         <h1>{p.name}</h1>
@@ -38,9 +38,18 @@ export default async function CaseStudy({ params }: Props) {
         {p.finance && (
           <div className="nfa">Educational content only. Not financial advice. Past performance does not predict future results.</div>
         )}
-        <div className="shot" style={{ height: 360 }}>
-          {p.image ? <img src={p.image} alt={`${p.name} screenshot`} /> : p.imageLabel}
-        </div>
+        {p.gallery.length > 0 ? (
+          <div className="gallery">
+            {p.gallery.map((g, i) => (
+              <figure key={g.src} className={g.portrait ? "portrait" : i === 0 ? "wide" : undefined}>
+                <img src={g.src} alt={g.alt} loading={i === 0 ? "eager" : "lazy"} />
+                <figcaption>{g.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="shot" style={{ height: 360 }}>{p.imageLabel}</div>
+        )}
         {sections.map(([title, body]) => (
           <section key={title}>
             <h2>{title}</h2>
