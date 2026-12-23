@@ -27,11 +27,11 @@ export default function Home() {
             <a href={site.linkedin} className="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
-        <div className="venn" aria-hidden="true">
-          <div className="circle c1">OPERATIONS</div>
-          <div className="circle c2">DATA</div>
-          <div className="circle c3">AI</div>
-          <div className="dot" />
+        <div className="venn">
+          <div className="circle c1" aria-hidden="true">OPERATIONS</div>
+          <div className="circle c2" aria-hidden="true">DATA</div>
+          <div className="circle c3" aria-hidden="true">AI</div>
+          <img className="portrait" src={site.portrait.src} alt={site.portrait.alt} width={176} height={176} />
         </div>
       </section>
 

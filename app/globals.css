@@ -57,15 +57,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hero h1 em { color: var(--accent); }
 .hero p { margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--muted); }
 
-.venn { flex: 1 1 380px; position: relative; height: 420px; min-width: 0; }
+.venn { flex: 1 1 380px; position: relative; height: 420px; min-width: 0; max-width: 480px; margin: 0 auto; }
 .venn .circle { position: absolute; width: 240px; height: 240px; border: 1px solid #3a3e45; border-radius: 50%; display: flex; justify-content: center; font-family: var(--mono); font-size: 13px; color: var(--muted); animation: drift 9s ease-in-out infinite; }
 .venn .c1 { left: 6%; top: 4%; align-items: flex-start; padding-top: 64px; }
 .venn .c2 { right: 6%; top: 4%; align-items: flex-start; padding-top: 64px; animation-delay: -3s; }
 .venn .c3 { left: calc(50% - 120px); bottom: 4%; align-items: flex-end; padding-bottom: 56px; animation-delay: -6s; }
-.venn .dot { position: absolute; left: calc(50% - 7px); top: calc(50% - 3px); width: 14px; height: 14px; background: var(--accent); border-radius: 50%; animation: pulse 2.4s ease-in-out infinite; }
+.venn .portrait { position: absolute; left: calc(50% - 88px); top: calc(50% - 92px); width: 176px; height: 176px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes drift { 50% { transform: translateY(-6px); } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(200,245,96,0.18); } 50% { box-shadow: 0 0 0 14px rgba(200,245,96,0.05); } }
-@media (prefers-reduced-motion: reduce) { .venn .circle, .venn .dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .venn .circle, .venn .portrait { animation: none; } }
 
 /* sections */
 .section { padding-bottom: 120px; display: flex; flex-direction: column; gap: 32px; }
@@ -130,7 +130,12 @@ a.card:hover { border-color: var(--accent); color: var(--text); }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   .hero { padding: 48px 0 72px; }
-  .venn { height: 320px; transform: scale(0.8); }
+  .venn { height: 360px; max-width: 340px; }
+  .venn .circle { width: 200px; height: 200px; font-size: 12px; }
+  .venn .c1 { left: 0; top: 0; padding-top: 44px; }
+  .venn .c2 { right: 0; top: 0; padding-top: 44px; }
+  .venn .c3 { left: calc(50% - 100px); bottom: 0; padding-bottom: 44px; }
+  .venn .portrait { left: calc(50% - 68px); top: 88px; width: 136px; height: 136px; }
   .section-head h2, .h2, .block h2 { font-size: 36px; }
   .block { padding: 28px; }
 }
@@ -284,8 +289,8 @@ figcaption.cap { font-family: var(--mono); font-size: 12px; line-height: 1.6; co
 }
 @media (max-width: 640px) {
   .nav-links { gap: 8px 20px; }
-  .venn .c1 { padding-right: 90px; }
-  .venn .c2 { padding-left: 90px; }
+  .venn .c1 { padding-right: 40px; }
+  .venn .c2 { padding-left: 40px; }
   .shot .preview { padding: 40px 16px 16px; }
   .preview .bar { grid-template-columns: 120px 1fr 44px; gap: 8px; }
   .flow { grid-template-columns: minmax(0, 1fr); }
