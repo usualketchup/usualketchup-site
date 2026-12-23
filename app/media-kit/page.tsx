@@ -5,7 +5,7 @@ import site from "@/content/site.json";
 import kit from "@/content/media-kit.json";
 
 export const metadata: Metadata = {
-  title: `Media kit · ${site.name}`,
+  title: "Media kit",
   description: kit.pitch,
 };
 
@@ -13,6 +13,7 @@ export default function MediaKit() {
   return (
     <div className="wrap">
       <Nav current="media-kit" />
+      <main id="main">
 
       <section className="hero" style={{ alignItems: "flex-end", padding: "72px 0 80px" }}>
         <div className="hero-copy" style={{ flex: "999 1 560px", gap: 24 }}>
@@ -95,6 +96,7 @@ export default function MediaKit() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

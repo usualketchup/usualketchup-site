@@ -2,9 +2,9 @@
 // content underneath is already loaded and indexable. Skipped on repeat visits in
 // the same session and for people who prefer reduced motion.
 const lines = [
+  { cmd: "mapping workflows", tag: "OPERATIONS" },
+  { cmd: "validating records", tag: "DATA" },
   { cmd: "loading models", tag: "AI" },
-  { cmd: "connecting markets", tag: "MONEY" },
-  { cmd: "calibrating intuition", tag: "PSYCHOLOGY" },
 ];
 
 export default function BootScreen() {

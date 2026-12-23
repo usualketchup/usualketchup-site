@@ -1,0 +1,966 @@
+[
+  {
+    "slug": "freight-operations-analytics",
+    "number": "01",
+    "name": "Freight Operations Analytics",
+    "tag": "Logistics · SQL · BI",
+    "status": "Simulated data",
+    "inProgress": true,
+    "summary": "Which carriers and lanes are underperforming, and where should an operations team look first? An end-to-end analytics model over 1,200 simulated shipments, from raw file to reconciled KPIs.",
+    "cardStat": "1,200 simulated shipments · 91.71% on time",
+    "disclosure": "Simulated portfolio project. Every shipment, carrier and dollar here is fictional. None of it is Priority1 data or performance. The Power BI report is still being built.",
+    "finance": false,
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Analyst on an AI-assisted learning project: KPI definitions, data-quality rules, SQL carrier and lane analysis, reconciliation, and turning results into a recommendation"
+      },
+      {
+        "label": "Stack",
+        "value": "Python, SQL, SQLite, star schema. Learning: Power BI, Power Query, DAX"
+      },
+      {
+        "label": "Relevant to",
+        "value": "Logistics Systems / TMS Analyst, BI and Data Analyst, Business Systems Analyst"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "91.71%",
+        "label": "on-time delivery",
+        "detail": "1,073 of 1,170 delivered"
+      },
+      {
+        "value": "$1.81",
+        "label": "cost per delivered mile",
+        "detail": "on $647,100.79 of spend"
+      },
+      {
+        "value": "8 of 8",
+        "label": "planted bad records caught",
+        "detail": "KPIs unchanged after the test"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Business problem",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A single on-time percentage hides the questions an operations team has to answer. Is a carrier unreliable, or is it running the hard lanes? Is a cheap lane actually cheap once actual cost replaces the quote? Which late loads deserve a phone call today?"
+          },
+          {
+            "type": "p",
+            "text": "I worked with LTL and FTL freight, a TMS and SQL as a Territory Manager at Priority1. This project takes that domain and builds the reporting layer behind it, using invented data so that everything can be shown openly."
+          },
+          {
+            "type": "p",
+            "text": "My role covers the analyst's side of the work: deciding what each KPI should count, setting the rules that reject bad records, comparing carriers within the same lane and mode, checking totals against the source file, and turning the result into a next step an operations team could act on. AI tools helped write the code. Building the Power BI report is my next stage."
+          }
+        ]
+      },
+      {
+        "title": "Technical approach",
+        "blocks": [
+          {
+            "type": "flow",
+            "label": "Pipeline from raw file to report",
+            "steps": [
+              {
+                "title": "Ingest",
+                "detail": "Raw shipment CSV, one row per shipment"
+              },
+              {
+                "title": "Validate",
+                "detail": "Python rules for IDs, dates, costs, status"
+              },
+              {
+                "title": "Quarantine",
+                "detail": "Failed rows set aside with a reason"
+              },
+              {
+                "title": "Model",
+                "detail": "Star schema loaded into SQLite"
+              },
+              {
+                "title": "Reconcile",
+                "detail": "SQL KPIs checked against the raw file"
+              },
+              {
+                "title": "Report",
+                "detail": "Interactive prototype; Power BI next",
+                "pending": true
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": "The model keeps one row per shipment in a fact table, with four dimensions around it. Costs are stored as whole cents, so totals reconcile exactly instead of drifting through rounding."
+          },
+          {
+            "type": "figure",
+            "name": "star-schema"
+          }
+        ]
+      },
+      {
+        "title": "Implementation",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Each KPI has a written definition before it has a query, because most reporting arguments are really arguments about the denominator."
+          },
+          {
+            "type": "table",
+            "caption": "Metric definitions",
+            "head": [
+              "Metric",
+              "Definition",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "On-time rate",
+                "Delivered on or before the promised date ÷ delivered shipments",
+                "Cancelled loads are tracked separately, never counted as late"
+              ],
+              [
+                "Cost per mile",
+                "Total delivered spend ÷ total delivered miles",
+                "Weighted, so a short lane can't distort the average"
+              ],
+              [
+                "Quote variance",
+                "Actual cost − quoted cost, delivered only",
+                "Shows where to look, not why it happened"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "The SQL layer answers ten analysis questions using joins, CTEs, conditional aggregation, LAG for month-over-month change and ROW_NUMBER to rank the largest cost overruns per carrier."
+          }
+        ]
+      },
+      {
+        "title": "Evidence",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This is a working version of the report, built on the same simulated shipments. Change a filter and every figure recalculates."
+          },
+          {
+            "type": "figure",
+            "name": "freight-explorer"
+          },
+          {
+            "type": "p",
+            "text": "To test the validation rules, eight deliberately broken records were added to the source file. All eight were quarantined, each for a different reason. The remaining 1,200 rows and every KPI came out identical."
+          },
+          {
+            "type": "table",
+            "caption": "Data-quality test: 1,208 rows in, 1,200 accepted, 8 quarantined",
+            "head": [
+              "Planted defect",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Duplicate shipment ID",
+                "Quarantined"
+              ],
+              [
+                "Missing required value",
+                "Quarantined"
+              ],
+              [
+                "Unknown status",
+                "Quarantined"
+              ],
+              [
+                "Zero or negative miles or weight",
+                "Quarantined"
+              ],
+              [
+                "Delivered, but no date or cost",
+                "Quarantined"
+              ],
+              [
+                "Delivered before it shipped",
+                "Quarantined"
+              ],
+              [
+                "Carrier ID mapped to two names",
+                "Quarantined"
+              ],
+              [
+                "Cancelled, but has delivery actuals",
+                "Quarantined"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Outcomes",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Overall, Coastal Transit delivers 95.83% on time and Sierra Haul 85.92%. The useful finding is one level down. Among lanes with at least 20 deliveries, Sierra Haul is weakest on Los Angeles to Las Vegas LTL, where 26 of 36 loads arrived on time (72.22%). That one lane accounts for 10 of its 39 late deliveries."
+          },
+          {
+            "type": "p",
+            "text": "On a real desk, that turns “replace this carrier” into “review one lane with this carrier first, and check the sample size before moving freight.”"
+          }
+        ]
+      },
+      {
+        "title": "Limitations",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "The data is generated, so it proves the method, not anything about real carriers.",
+              "Some lane and carrier combinations have fewer than ten deliveries. Those are prompts to investigate, not conclusions.",
+              "There are no invoice line items, partial deliveries or tracking events, so the model can't explain why a cost ran over.",
+              "The Power BI report, Power Query steps and DAX measures are in progress. The report above is a web prototype, not Power BI."
+            ]
+          }
+        ]
+      }
+    ],
+    "skills": [
+      "SQL (joins, CTEs, window functions)",
+      "Python data validation",
+      "Dimensional modeling",
+      "KPI definition",
+      "LTL / FTL freight",
+      "Data-quality testing",
+      "Exception analysis"
+    ],
+    "claims": [
+      {
+        "claim": "KPIs, carrier results and the eight-record quarantine test",
+        "status": "Verified",
+        "basis": "Reproduced by re-running the project's build and validation scripts, on simulated data"
+      },
+      {
+        "claim": "Interactive report",
+        "status": "Verified",
+        "basis": "Totals tested against the same SQLite model"
+      },
+      {
+        "claim": "Power BI, Power Query and DAX",
+        "status": "In progress",
+        "basis": "Not yet built or validated"
+      }
+    ]
+  },
+  {
+    "slug": "venture-odyssey",
+    "number": "02",
+    "name": "Venture Odyssey",
+    "tag": "SaaS implementation",
+    "status": "In development",
+    "inProgress": true,
+    "cardStat": "React · React Native · FastAPI · PostgreSQL",
+    "disclosure": "Self-directed product, Aug 2026 to present. The case study focuses on implementation and product operations. Usage figures are my own counts, not audited results.",
+    "finance": false,
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Founder and product builder: requirements, acceptance criteria, AI-assisted delivery, testing, triage"
+      },
+      {
+        "label": "Stack",
+        "value": "React, React Native, Expo, FastAPI, PostgreSQL"
+      },
+      {
+        "label": "Relevant to",
+        "value": "SaaS Implementation Specialist, Business Systems Analyst, Technical and Product Operations"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "3",
+        "label": "target platforms",
+        "detail": "web, iOS and Android"
+      },
+      {
+        "value": "4",
+        "label": "core journeys",
+        "detail": "onboarding, sign-in, quests, saved state"
+      },
+      {
+        "value": "1",
+        "label": "shared backend",
+        "detail": "FastAPI and PostgreSQL"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Business problem",
+        "blocks": [
+          {
+            "type": "original",
+            "field": "problem"
+          },
+          {
+            "type": "p",
+            "text": "Behind that sits a familiar SaaS problem. A user has to get through onboarding, finish real work, leave, and come back on another device to find everything where they left it."
+          }
+        ]
+      },
+      {
+        "title": "Technical approach",
+        "blocks": [
+          {
+            "type": "flow",
+            "label": "From requirement to release",
+            "steps": [
+              {
+                "title": "Requirement",
+                "detail": "What the user must be able to do"
+              },
+              {
+                "title": "Acceptance criteria",
+                "detail": "What passing and failing look like"
+              },
+              {
+                "title": "Scoped build",
+                "detail": "Bounded tasks for AI-assisted development"
+              },
+              {
+                "title": "End-to-end test",
+                "detail": "Walk the full journey, not one screen"
+              },
+              {
+                "title": "Triage",
+                "detail": "Reproduce, rank, fix, retest"
+              },
+              {
+                "title": "Release check",
+                "detail": "Privacy, recovery, deployment"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "System layers and what each one is responsible for",
+            "head": [
+              "Layer",
+              "Technology",
+              "Responsibility"
+            ],
+            "rows": [
+              [
+                "Web client",
+                "React",
+                "Onboarding, quest map, account"
+              ],
+              [
+                "Mobile client",
+                "React Native, Expo",
+                "The same journeys on iOS and Android"
+              ],
+              [
+                "Services",
+                "FastAPI",
+                "Authentication, quest logic, validation"
+              ],
+              [
+                "Data",
+                "PostgreSQL",
+                "Accounts, progress and saved state"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Implementation",
+        "blocks": [
+          {
+            "type": "original",
+            "field": "built"
+          },
+          {
+            "type": "p",
+            "text": "I direct AI coding tools to build it. My part is deciding what “done” means, keeping web and mobile consistent, and refusing to close an issue until it has been reproduced, fixed and retested."
+          }
+        ]
+      },
+      {
+        "title": "Evidence",
+        "blocks": [
+          {
+            "type": "table",
+            "caption": "Example acceptance test (illustrative): progress survives a sign-out",
+            "head": [
+              "Step",
+              "Expected result",
+              "If it fails"
+            ],
+            "rows": [
+              [
+                "Complete a quest step",
+                "The step is marked done",
+                "Record the account state and the steps to reproduce"
+              ],
+              [
+                "Sign out",
+                "The session ends and no data stays exposed",
+                "Treat as a privacy defect and fix first"
+              ],
+              [
+                "Sign in again",
+                "The same quest and step are restored",
+                "Check whether the save or the load failed"
+              ],
+              [
+                "Lose connection mid-save",
+                "A clear message and a safe retry",
+                "Block the release until the user can recover"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Outcomes",
+        "blocks": [
+          {
+            "type": "original",
+            "field": "numbers",
+            "label": "The numbers (self-reported)"
+          },
+          {
+            "type": "original",
+            "field": "learned",
+            "label": "What I learned"
+          },
+          {
+            "type": "p",
+            "text": "What carries over to other rollouts is the delivery method: written requirements, testable criteria, a defect process and a release checklist covering authentication, persistence, data export and deletion, and recovery."
+          }
+        ]
+      },
+      {
+        "title": "Limitations",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "This is my own product, not an implementation for an enterprise customer.",
+              "Development is AI-assisted. I direct, review and test the work rather than writing every line by hand.",
+              "iOS and Android are part of the build scope. This page does not claim an app store release."
+            ]
+          }
+        ]
+      }
+    ],
+    "skills": [
+      "Requirements gathering",
+      "Acceptance criteria",
+      "Functional testing",
+      "Defect triage",
+      "Cross-platform coordination",
+      "State persistence",
+      "Release readiness",
+      "Technical documentation"
+    ],
+    "claims": [
+      {
+        "claim": "Public website and onboarding flow",
+        "status": "Verified",
+        "basis": "Live site and the screenshots on this page"
+      },
+      {
+        "claim": "Stack, platform scope and delivery process",
+        "status": "Self-reported",
+        "basis": "From my own project work"
+      },
+      {
+        "claim": "Sign-up and quest counts",
+        "status": "Self-reported",
+        "basis": "My own product counts"
+      },
+      {
+        "claim": "Acceptance test table",
+        "status": "Illustrative",
+        "basis": "Shows the method, not a logged test run"
+      }
+    ],
+    "extendsProject": true
+  },
+  {
+    "slug": "maelstrom",
+    "number": "03",
+    "name": "Maelstrom",
+    "tag": "Analytics · Quality assurance",
+    "status": "Side project",
+    "inProgress": false,
+    "cardStat": "600+ regression tests (self-reported)",
+    "disclosure": "Self-employed project, Apr 2026 to present, currently maintained on the side. Screenshots show historical simulations, not trading results. User counts are my own, not audited.",
+    "finance": true,
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Founder and product builder: system design, metric definitions, data checks, QA"
+      },
+      {
+        "label": "Stack",
+        "value": "FastAPI, React, PostgreSQL, REST APIs, SQL"
+      },
+      {
+        "label": "Relevant to",
+        "value": "BI and Data Analyst, Business Systems Analyst, Technical Operations Analyst"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "600+",
+        "label": "regression tests",
+        "detail": "self-reported project total"
+      },
+      {
+        "value": "4",
+        "label": "research tools",
+        "detail": "review, scan, backtest, ledger"
+      },
+      {
+        "value": "0",
+        "label": "live signals",
+        "detail": "historical review only, by design"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Business problem",
+        "blocks": [
+          {
+            "type": "original",
+            "field": "problem"
+          },
+          {
+            "type": "p",
+            "text": "For the system design, that rule becomes a requirement: show the assumptions, the data quality and the sample size next to every result, and say plainly when the evidence is too thin."
+          }
+        ]
+      },
+      {
+        "title": "Technical approach",
+        "blocks": [
+          {
+            "type": "flow",
+            "label": "How a result is produced",
+            "steps": [
+              {
+                "title": "Market data API",
+                "detail": "Historical price data"
+              },
+              {
+                "title": "Quality checks",
+                "detail": "Gaps, duplicates, coverage"
+              },
+              {
+                "title": "Backtest engine",
+                "detail": "Same inputs, same output"
+              },
+              {
+                "title": "PostgreSQL",
+                "detail": "Saved runs and research"
+              },
+              {
+                "title": "Review interface",
+                "detail": "Metrics, costs and caveats"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Backtests are deterministic. The same inputs always give the same output, which is what makes regression testing possible: if a number moves, something changed, and the test says so."
+          }
+        ]
+      },
+      {
+        "title": "Implementation",
+        "blocks": [
+          {
+            "type": "original",
+            "field": "built"
+          },
+          {
+            "type": "p",
+            "text": "A platform like this also needs product analytics. This is the query I use for Maelstrom's weekly cohorts. It follows each sign-up through activation, engagement, payment and retention."
+          }
+        ]
+      },
+      {
+        "title": "Evidence",
+        "blocks": [
+          {
+            "type": "figure",
+            "name": "cohort-sql"
+          },
+          {
+            "type": "table",
+            "caption": "How each measure is defined",
+            "head": [
+              "Measure",
+              "Definition",
+              "SQL technique"
+            ],
+            "rows": [
+              [
+                "Activation",
+                "First completed backtest within 7 days",
+                "MIN with FILTER"
+              ],
+              [
+                "Engagement",
+                "3+ backtests across 2+ strategies within 14 days",
+                "COUNT DISTINCT with FILTER"
+              ],
+              [
+                "Paid conversion",
+                "First paid plan within 30 days, mature users only",
+                "CTE, LEFT JOIN, NULLIF"
+              ],
+              [
+                "Week-5 retention",
+                "A completed backtest on days 28 to 34, mature users only",
+                "BOOL_OR over a date window"
+              ],
+              [
+                "Activation lift",
+                "Paid conversion of activated users ÷ everyone else",
+                "Ratio with NULLIF"
+              ],
+              [
+                "Trend",
+                "4-week rolling average and week-over-week change",
+                "AVG OVER, LAG"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Two choices matter most here. Usage and payments are each reduced to one row per user before they are joined, so a second subscription can't inflate conversion. And conversion and retention only count users who signed up at least 35 days ago, so last week's sign-ups never look like a drop."
+          }
+        ]
+      },
+      {
+        "title": "Outcomes",
+        "blocks": [
+          {
+            "type": "original",
+            "field": "numbers",
+            "label": "The numbers (self-reported)"
+          },
+          {
+            "type": "original",
+            "field": "learned",
+            "label": "What I learned"
+          },
+          {
+            "type": "p",
+            "text": "The same restraint shows up in the interface. In the Strategy Desk screenshot, a simulation with a single trade is labeled inconclusive, even though its headline number looks good. That is the behavior I want from any reporting system."
+          }
+        ]
+      },
+      {
+        "title": "Limitations",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "The 600+ figure is the project's reported suite size. Development is AI-assisted, and I don't claim to have written every test by hand.",
+              "The SQL is shown without its results, and no conversion figures are claimed from it.",
+              "Activation and engagement include the newest sign-ups, so the most recent two weeks read low until those users have had their full window.",
+              "Historical simulations depend on data quality and modeled costs, and they don't predict future results."
+            ]
+          }
+        ]
+      }
+    ],
+    "skills": [
+      "SQL cohort analysis",
+      "Metric definition",
+      "API integration",
+      "Data validation",
+      "Regression testing",
+      "PostgreSQL",
+      "Analytical judgment"
+    ],
+    "claims": [
+      {
+        "claim": "Product screens and data-quality labels",
+        "status": "Verified",
+        "basis": "Screenshots from the running product"
+      },
+      {
+        "claim": "600+ regression tests",
+        "status": "Self-reported",
+        "basis": "Project suite total, not independently audited"
+      },
+      {
+        "claim": "User counts",
+        "status": "Self-reported",
+        "basis": "My own product counts"
+      },
+      {
+        "claim": "Cohort SQL",
+        "status": "Self-reported",
+        "basis": "My query for Maelstrom. Its logic was checked on PostgreSQL 16 with made-up rows"
+      }
+    ],
+    "extendsProject": true
+  },
+  {
+    "slug": "ai-assisted-workflows",
+    "number": "04",
+    "name": "AI-Assisted Workflow Execution",
+    "tag": "Operations · Automation",
+    "status": "Working method",
+    "inProgress": false,
+    "summary": "How I turn a vague request into scoped tasks, hand the right parts to AI agents, and check the output against source data before anyone relies on it.",
+    "cardStat": "4 workflows · 14 campaigns coordinated",
+    "disclosure": "This describes how I work, with examples from my own projects. It is not a claim of an automation system deployed at an enterprise.",
+    "finance": false,
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Process design, task scoping, verification, documentation"
+      },
+      {
+        "label": "Tools",
+        "value": "Claude Code, Codex, ChatGPT, SQL, Python, Git"
+      },
+      {
+        "label": "Relevant to",
+        "value": "AI Workflow Automation Specialist, Technical and Product Operations, SaaS Implementation"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "4",
+        "label": "workflows designed",
+        "detail": "at GrowAdvisor, self-reported"
+      },
+      {
+        "value": "14",
+        "label": "campaigns coordinated",
+        "detail": "at GrowAdvisor, self-reported"
+      },
+      {
+        "value": "3",
+        "label": "projects using this method",
+        "detail": "freight, Odyssey, Maelstrom"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Business problem",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "AI makes it cheap to produce work and easy to produce wrong work. The bottleneck moves to the two ends: stating clearly what is needed, and proving that what came back is right."
+          },
+          {
+            "type": "p",
+            "text": "The foundation is ordinary operations work. At GrowAdvisor I designed four workflows, covering onboarding, campaign execution, qualification and reporting. I coordinated 14 campaigns and wrote the operating procedures so that launches didn't depend on memory."
+          }
+        ]
+      },
+      {
+        "title": "Technical approach",
+        "blocks": [
+          {
+            "type": "flow",
+            "label": "The execution loop",
+            "steps": [
+              {
+                "title": "Capture",
+                "detail": "The requirement in the stakeholder's words"
+              },
+              {
+                "title": "Define",
+                "detail": "Success, failure and out-of-scope cases"
+              },
+              {
+                "title": "Delegate",
+                "detail": "One bounded task per agent"
+              },
+              {
+                "title": "Verify",
+                "detail": "Against source data and tests"
+              },
+              {
+                "title": "Reproduce",
+                "detail": "Any defect, before fixing it"
+              },
+              {
+                "title": "Document",
+                "detail": "The result, or the open question"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Definition, verification and the final decision stay with me. Agents speed up the middle."
+          }
+        ]
+      },
+      {
+        "title": "Implementation",
+        "blocks": [
+          {
+            "type": "table",
+            "caption": "Worked example from the freight project (request wording is illustrative)",
+            "head": [
+              "Stage",
+              "What it looked like"
+            ],
+            "rows": [
+              [
+                "Vague request",
+                "“Make sure bad data doesn't get into the report.”"
+              ],
+              [
+                "Scoped requirement",
+                "Reject any row that breaks a stated rule, keep a copy and record the reason"
+              ],
+              [
+                "Acceptance criteria",
+                "Rows in = rows accepted + rows quarantined. KPIs don't move when bad rows are added"
+              ],
+              [
+                "Delegated task",
+                "AI-assisted Python validation and quarantine step"
+              ],
+              [
+                "Verification",
+                "Eight broken rows planted: 1,208 in, 1,200 accepted, 8 quarantined, KPIs identical"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Evidence",
+        "blocks": [
+          {
+            "type": "table",
+            "caption": "Where the method shows up in my work",
+            "head": [
+              "Project",
+              "Requirement",
+              "How it was checked"
+            ],
+            "rows": [
+              [
+                "Freight analytics",
+                "KPIs must match the raw file",
+                "Independent recalculation, matched to the cent"
+              ],
+              [
+                "Venture Odyssey",
+                "Progress must survive a sign-out",
+                "End-to-end journey test with a defined failure path"
+              ],
+              [
+                "Maelstrom",
+                "The same backtest must give the same answer",
+                "Deterministic fixtures and regression tests"
+              ],
+              [
+                "GrowAdvisor",
+                "Launches must be repeatable by someone else",
+                "Written procedures for each workflow"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Risk controls",
+            "head": [
+              "Risk",
+              "Control"
+            ],
+            "rows": [
+              [
+                "A confident but wrong answer",
+                "Recalculate from source data before using it"
+              ],
+              [
+                "Scope creep by an agent",
+                "Bounded tasks with explicit out-of-scope items"
+              ],
+              [
+                "A fix that breaks something else",
+                "Regression tests run before the change is accepted"
+              ],
+              [
+                "Sensitive data in a prompt",
+                "Synthetic or sanitized data only"
+              ],
+              [
+                "Real uncertainty",
+                "Escalate it and write it down instead of guessing"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Outcomes",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The method carried across three very different projects: a data pipeline, a consumer app and a research platform. Each time, the most valuable work was writing the acceptance criteria, because that is what made fast output safe to use."
+          }
+        ]
+      },
+      {
+        "title": "Limitations",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "The loop is a working practice, not a deployed enterprise platform.",
+              "The GrowAdvisor figures are self-reported from a business I founded and ran from June to September 2025.",
+              "I haven't published efficiency percentages, because I only share a number when I can also show how it was measured."
+            ]
+          }
+        ]
+      }
+    ],
+    "skills": [
+      "Requirements translation",
+      "Process mapping",
+      "SOP documentation",
+      "AI agent delegation",
+      "Output verification",
+      "Risk controls",
+      "Stakeholder communication"
+    ],
+    "claims": [
+      {
+        "claim": "Freight validation example",
+        "status": "Verified",
+        "basis": "Reproduced by re-running the test, on simulated data"
+      },
+      {
+        "claim": "GrowAdvisor workflows and campaigns",
+        "status": "Self-reported",
+        "basis": "From my own work history"
+      },
+      {
+        "claim": "Execution loop and risk controls",
+        "status": "Illustrative",
+        "basis": "Describes a practice, not a deployed system"
+      }
+    ]
+  }
+]
