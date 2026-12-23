@@ -11,6 +11,8 @@
   },
   "intro": "UC Berkeley graduate with freight, TMS and SQL experience, plus hands-on SaaS implementation, analytics and AI-assisted delivery. Every case study shows how the work was checked.",
   "email": "[partnerships@yourdomain]",
+  "phone": "[phone]",
+  "showMediaKit": false,
   "socials": [
     {
       "label": "LinkedIn",

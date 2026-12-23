@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import site from "@/content/site.json";
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function MediaKit() {
+  if (!site.showMediaKit) notFound();
+
   return (
     <div className="wrap">
       <Nav current="media-kit" />
