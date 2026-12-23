@@ -3,21 +3,44 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { featured, getProject } from "@/content";
+import CaseStudyView from "@/components/CaseStudyView";
+import { caseStudies, featured, getCaseStudy, getProject } from "@/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return featured.map((p) => ({ slug: p.slug }));
+  return [...caseStudies, ...featured].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = getProject((await params).slug);
-  return p ? { title: `${p.name} · Case study`, description: p.summary } : {};
+  const { slug } = await params;
+  const p = getCaseStudy(slug) ?? getProject(slug);
+  const image = getProject(slug)?.image;
+  if (!p) return {};
+  const title = `${p.name} · Case study`;
+  const url = `/work/${slug}`;
+  return {
+    title,
+    description: p.summary,
+    alternates: { canonical: url },
+    openGraph: { title, description: p.summary, url, type: "article", images: image ? [image] : undefined },
+  };
 }
 
-export default async function CaseStudy({ params }: Props) {
-  const p = getProject((await params).slug);
+export default async function WorkPage({ params }: Props) {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (study) {
+    return (
+      <div className="wrap">
+        <Nav current="work" />
+        <main id="main"><CaseStudyView study={study} /></main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const p = getProject(slug);
   if (!p) notFound();
 
   const sections = [
@@ -30,8 +53,9 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <div className="wrap">
       <Nav />
+      <main id="main">
       <article className={`case${p.gallery.length ? " has-gallery" : ""}`}>
-        <Link href="/#work" className="label muted">← All work</Link>
+        <Link href="/work" className="label muted">← All work</Link>
         <div className="tag">{p.tag}</div>
         <h1>{p.name}</h1>
         {p.stat && <div className="stat-line" style={{ fontSize: 15 }}>{p.stat}</div>}
@@ -65,6 +89,7 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         )}
       </article>
+      </main>
       <Footer />
     </div>
   );

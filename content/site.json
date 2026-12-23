@@ -1,17 +1,21 @@
 {
-  "name": "Ujwal",
+  "name": "Ujwal Kashyap",
   "handle": "usualketchup",
-  "eyebrow": "Ujwal · Solo founder · California",
+  "eyebrow": "Ujwal Kashyap · Systems & analytics · Los Angeles",
   "headline": {
-    "before": "I build products where ",
-    "accent1": "AI, money",
+    "before": "I turn complex operational requirements into ",
+    "accent1": "reliable workflows",
     "middle": " and ",
-    "accent2": "psychology",
-    "after": " meet. And I ship them solo."
+    "accent2": "decision-ready data",
+    "after": "."
   },
-  "intro": "Cognitive science by training, builder by habit. Games that teach business, tools that test trading ideas, and systems that run on real numbers.",
+  "intro": "UC Berkeley graduate with freight, TMS and SQL experience, plus hands-on SaaS implementation, analytics and AI-assisted delivery. Every case study shows how the work was checked.",
   "email": "[partnerships@yourdomain]",
   "socials": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ujwal-kashyap/"
+    },
     {
       "label": "TikTok",
       "url": "https://www.tiktok.com/@usualketchup"
@@ -37,5 +41,15 @@
     "label": "Build log · latest",
     "title": "[Week N]: what shipped, what broke, the real numbers",
     "url": "#"
-  }
+  },
+  "description": "Implementation and business systems analyst in Los Angeles. Case studies in freight analytics, SaaS implementation, SQL and data quality, and AI-assisted workflows.",
+  "linkedin": "https://www.linkedin.com/in/ujwal-kashyap/",
+  "roles": [
+    "Logistics Systems / TMS Analyst",
+    "SaaS Implementation Specialist",
+    "Business Systems Analyst",
+    "BI and Data Analyst",
+    "AI Workflow Automation Specialist",
+    "Technical and Product Operations Analyst"
+  ]
 }
