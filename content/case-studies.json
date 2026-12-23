@@ -13,7 +13,7 @@
     "facts": [
       {
         "label": "My role",
-        "value": "AI-assisted learning project: metric definitions, SQL analysis, validation"
+        "value": "Analyst on an AI-assisted learning project: KPI definitions, data-quality rules, SQL carrier and lane analysis, reconciliation, and turning results into a recommendation"
       },
       {
         "label": "Stack",
@@ -52,6 +52,10 @@
           {
             "type": "p",
             "text": "I worked with LTL and FTL freight, a TMS and SQL as a Territory Manager at Priority1. This project takes that domain and builds the reporting layer behind it, using invented data so that everything can be shown openly."
+          },
+          {
+            "type": "p",
+            "text": "My role covers the analyst's side of the work: deciding what each KPI should count, setting the rules that reject bad records, comparing carriers within the same lane and mode, checking totals against the source file, and turning the result into a next step an operations team could act on. AI tools helped write the code. Building the Power BI report is my next stage."
           }
         ]
       },
