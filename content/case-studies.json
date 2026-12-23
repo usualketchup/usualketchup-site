@@ -592,7 +592,7 @@
           },
           {
             "type": "p",
-            "text": "A platform like this also needs product analytics. The query below is a compact example of how I define activation, engagement, conversion and retention so that new sign-ups don't distort the numbers."
+            "text": "A platform like this also needs product analytics. This is the query I use for Maelstrom's weekly cohorts. It follows each sign-up through activation, engagement, payment and retention."
           }
         ]
       },
@@ -615,7 +615,7 @@
               [
                 "Activation",
                 "First completed backtest within 7 days",
-                "COUNT with FILTER"
+                "MIN with FILTER"
               ],
               [
                 "Engagement",
@@ -624,13 +624,18 @@
               ],
               [
                 "Paid conversion",
-                "Subscribed within 30 days, mature users only",
-                "EXISTS, NULLIF"
+                "First paid plan within 30 days, mature users only",
+                "CTE, LEFT JOIN, NULLIF"
               ],
               [
                 "Week-5 retention",
-                "Active on days 35 to 41, mature users only",
-                "Date windows"
+                "A completed backtest on days 28 to 34, mature users only",
+                "BOOL_OR over a date window"
+              ],
+              [
+                "Activation lift",
+                "Paid conversion of activated users ÷ everyone else",
+                "Ratio with NULLIF"
               ],
               [
                 "Trend",
@@ -641,7 +646,7 @@
           },
           {
             "type": "p",
-            "text": "Two choices matter most here. Each user is reduced to one row before any counting, so a second subscription can't inflate conversion. And each rate leaves out users who haven't had enough time to qualify, so last week's sign-ups never look like a drop."
+            "text": "Two choices matter most here. Usage and payments are each reduced to one row per user before they are joined, so a second subscription can't inflate conversion. And conversion and retention only count users who signed up at least 35 days ago, so last week's sign-ups never look like a drop."
           }
         ]
       },
@@ -671,7 +676,8 @@
             "type": "list",
             "items": [
               "The 600+ figure is the project's reported suite size. Development is AI-assisted, and I don't claim to have written every test by hand.",
-              "The SQL is a representative excerpt tested on made-up rows. No real user or conversion figures are shown.",
+              "The SQL is shown without its results, and no conversion figures are claimed from it.",
+              "Activation and engagement include the newest sign-ups, so the most recent two weeks read low until those users have had their full window.",
               "Historical simulations depend on data quality and modeled costs, and they don't predict future results."
             ]
           }
@@ -705,8 +711,8 @@
       },
       {
         "claim": "Cohort SQL",
-        "status": "Illustrative",
-        "basis": "Runs on PostgreSQL 16 against made-up test rows"
+        "status": "Self-reported",
+        "basis": "My query for Maelstrom. Its logic was checked on PostgreSQL 16 with made-up rows"
       }
     ],
     "extendsProject": true
