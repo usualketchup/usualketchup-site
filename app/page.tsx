@@ -72,6 +72,8 @@ export default function Home() {
         <div className="block lime">
           <div className="label">For hiring teams</div>
           <h2>Have a system that needs to work?</h2>
+          {!isPlaceholder(site.email) && <a href={`mailto:${site.email}`}>{site.email}</a>}
+          {!isPlaceholder(site.phone) && <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>}
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer">Message me on LinkedIn →</a>
         </div>
         <div className="block" id="log">
@@ -87,8 +89,7 @@ export default function Home() {
             {site.socials.map((s) => (
               <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
             ))}
-            {!isPlaceholder(site.email) && <a href={`mailto:${site.email}`}>Email</a>}
-            <Link href="/media-kit">For brands</Link>
+            {site.showMediaKit && <Link href="/media-kit">For brands</Link>}
           </div>
         </div>
       </section>

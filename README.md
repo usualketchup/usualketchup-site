@@ -18,7 +18,7 @@ Everything you write lives in `content/`:
 
 | File | What it controls |
 |---|---|
-| `content/site.json` | Headline, intro, email, social links, latest build log entry |
+| `content/site.json` | Headline, intro, email, phone, social links, whether the media kit is shown (`showMediaKit`), latest build log entry |
 | `content/case-studies.json` | The four professional case studies: summary, metrics, sections, skills and the status of each claim. `extendsProject: true` builds on the matching entry in `projects.json` and shows its text, screenshots and links. Shown on the homepage, `/work` and `/work/<slug>`. |
 | `content/freight.json` | Simulated shipment totals behind the interactive freight report. Synthetic data only. |
 | `content/sql/cohort.sql` | The SQL shown in the Maelstrom case study. |

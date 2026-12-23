@@ -10,7 +10,7 @@ export default function Nav({ current }: { current?: "home" | "work" | "media-ki
         <Link href="/work" aria-current={current === "work" ? "page" : undefined}>Case studies</Link>
         <Link href="/#path">Experience</Link>
         {!isPlaceholder(site.latestLog.title) && <Link href="/#log">Build log</Link>}
-        <Link href="/media-kit" aria-current={current === "media-kit" ? "page" : undefined}>Media kit</Link>
+        {site.showMediaKit && <Link href="/media-kit" aria-current={current === "media-kit" ? "page" : undefined}>Media kit</Link>}
         <Link href="/#contact" className="cta">Contact →</Link>
       </div>
     </nav>
