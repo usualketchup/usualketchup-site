@@ -6,6 +6,7 @@ const read = (path) => JSON.parse(readFileSync(new URL(`../content/${path}`, imp
 const freight = read("freight.json");
 const studies = read("case-studies.json");
 const projects = read("projects.json");
+const site = read("site.json");
 const rows = freight.rows.map((r) => Object.fromEntries(freight.columns.map((c, i) => [c, r[i]])));
 
 function totals(match = {}) {
@@ -41,5 +42,8 @@ for (const s of studies) {
 }
 for (const src of projects.flatMap((p) => [p.image, ...p.gallery.map((g) => g.src)]).filter(Boolean)) {
   assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), `missing image ${src}`);
+}
+for (const r of site.resumes) {
+  assert.ok(existsSync(new URL(`../public${r.file}`, import.meta.url)), `missing résumé ${r.file}`);
 }
 console.log(`ok: freight figures reconcile, ${studies.length} case studies complete`);

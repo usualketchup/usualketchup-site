@@ -24,6 +24,7 @@ export default function Home() {
           <p>{site.intro}</p>
           <div className="btns">
             <Link href="#work" className="btn primary">See the case studies</Link>
+            <Link href="#resumes" className="btn">Résumés</Link>
             <a href={site.linkedin} className="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
@@ -49,6 +50,22 @@ export default function Home() {
             <span>{p.summary}</span>
           </Link>
         ))}
+      </section>
+
+      <section className="section" id="resumes">
+        <div className="section-head">
+          <h2>Résumés</h2>
+          <span className="label muted">Pick the closest role</span>
+        </div>
+        <div className="resumes">
+          {site.resumes.map((r) => (
+            <a key={r.file} href={r.file} target="_blank" rel="noopener noreferrer">
+              <span className="title">{r.label}</span>
+              <span className="detail">{r.detail}</span>
+              <span className="label accent">Open PDF →</span>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="split" id="path" style={{ paddingBottom: 120 }}>
