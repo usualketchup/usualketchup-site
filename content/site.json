@@ -50,6 +50,23 @@
   },
   "description": "Implementation and business systems analyst in Los Angeles. Case studies in freight analytics, SaaS implementation, SQL and data quality, and AI-assisted workflows.",
   "linkedin": "https://www.linkedin.com/in/ujwal-kashyap/",
+  "resumes": [
+    {
+      "label": "Logistics & TMS",
+      "detail": "Logistics systems and transportation analyst roles",
+      "file": "/resumes/ujwal-kashyap-logistics-tms-resume.pdf"
+    },
+    {
+      "label": "SaaS implementation",
+      "detail": "Implementation and business systems analyst roles",
+      "file": "/resumes/ujwal-kashyap-saas-implementation-resume.pdf"
+    },
+    {
+      "label": "AI & data operations",
+      "detail": "AI workflow automation and data operations roles",
+      "file": "/resumes/ujwal-kashyap-ai-data-operations-resume.pdf"
+    }
+  ],
   "roles": [
     "Logistics Systems / TMS Analyst",
     "SaaS Implementation Specialist",
