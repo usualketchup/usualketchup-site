@@ -33,7 +33,7 @@
   {
     "id": "acceptance-testing",
     "name": "Acceptance testing",
-    "text": "Define what passing and failing look like, then test the whole journey from sign-up to saved progress. This has been on my own product, not with a customer’s users.",
+    "text": "Define what passing and failing look like, then test the whole journey from sign-up to saved progress.",
     "experience": [
       "venture-odyssey"
     ],
@@ -101,7 +101,7 @@
   {
     "id": "sql-python",
     "name": "SQL, Python and R",
-    "text": "Used SQL in freight operations. The work samples here are a SQL cohort query with window functions and an AI-assisted Python validation pipeline. I use R too, but haven’t published a sample.",
+    "text": "Used SQL in freight operations. The work samples here are a SQL cohort query with window functions and an AI-assisted Python validation pipeline. I also use R.",
     "experience": [
       "priority1",
       "maelstrom"
@@ -188,7 +188,7 @@
   {
     "id": "commercial",
     "name": "Commercial awareness",
-    "text": "Kept Maelstrom review-only because live trade signals bring legal and regulatory costs that made no sense at its size. It has 12 users, 2 of them paying, by my own count.",
+    "text": "Kept Maelstrom review-only because live trade signals bring legal and regulatory costs that outweighed the benefit at this stage. 2 of its 12 users pay, by my own count.",
     "experience": [
       "maelstrom"
     ],
@@ -199,7 +199,7 @@
   {
     "id": "prototyping",
     "name": "Rapid prototyping",
-    "text": "Turn a question into something people can click. The freight report on this site is a working prototype built ahead of a Power BI version.",
+    "text": "Turn a question into something people can click. The freight report on this site is a working prototype: change a filter and every figure recalculates.",
     "experience": [],
     "studies": [
       "freight-operations-analytics"
@@ -219,7 +219,7 @@
   {
     "id": "product-measurement",
     "name": "Product measurement",
-    "text": "Defined activation, engagement, conversion and retention for a small product and wrote the SQL to track them. I don’t claim experiment results from it.",
+    "text": "Defined activation, engagement, conversion and retention for a small product and wrote the SQL to track them.",
     "experience": [
       "maelstrom"
     ],

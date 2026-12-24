@@ -30,7 +30,7 @@
     ],
     "cta": {
       "title": "Hiring for implementation or onboarding?",
-      "text": "I can walk you through a requirement, how I tested it and what I would do differently."
+      "text": "I can walk you through a requirement, how I tested it and what I learned."
     },
     "resumes": [
       "saas-implementation",
@@ -105,7 +105,7 @@
     ],
     "cta": {
       "title": "Building something early?",
-      "text": "Tell me what keeps slipping. I can tell you whether I am the right person for it."
+      "text": "Tell me what keeps slipping. I'll tell you how I would approach it."
     },
     "resumes": [
       "saas-implementation",

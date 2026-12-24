@@ -32,7 +32,7 @@ export default function Work() {
       <main id="main">
         <header className="page-head">
           <h1>Case studies</h1>
-          <p>Each one covers the problem, the approach, the evidence and the limits. Every claim is labeled as verified, self-reported, illustrative or in progress.</p>
+          <p>Each one covers the problem, the approach, the evidence and the scope. Every claim is labeled as verified, self-reported, illustrative or in progress.</p>
         </header>
         <section className="section" style={{ paddingBottom: 96 }} aria-label="All case studies">
           <div className="cards two">{caseStudies.map((c) => <CaseStudyCard key={c.slug} study={c} />)}</div>

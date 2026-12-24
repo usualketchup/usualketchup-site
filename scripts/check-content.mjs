@@ -40,7 +40,7 @@ const timeline = read("timeline.json");
 const competencies = read("competencies.json");
 const audiences = read("audiences.json");
 
-const sections = ["Business problem", "Technical approach", "Implementation", "Evidence", "Outcomes", "Limitations"];
+const sections = ["Business problem", "Technical approach", "Implementation", "Evidence", "Outcomes", "Scope and assumptions"];
 // Rollout case studies use ten stages. The unfinished template must stay a draft.
 const stages = [
   "Discovery and requirements", "Process mapping", "Implementation planning", "Data migration", "SQL validation",

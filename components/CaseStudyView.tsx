@@ -30,7 +30,7 @@ function CohortSql() {
   const sql = readFileSync(join(process.cwd(), "content/sql/cohort.sql"), "utf8").trim();
   return (
     <figure className="code">
-      <figcaption className="cap">PostgreSQL · weekly cohort query · results not shown</figcaption>
+      <figcaption className="cap">PostgreSQL · weekly cohort query</figcaption>
       <pre tabIndex={0} role="region" aria-label="Cohort analysis SQL"><code>{sql}</code></pre>
     </figure>
   );
