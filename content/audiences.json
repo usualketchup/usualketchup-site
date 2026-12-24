@@ -1,0 +1,115 @@
+[
+  {
+    "slug": "implementation",
+    "nav": "Implementation",
+    "cardText": "Requirements, onboarding, data validation and testing for software rollouts.",
+    "title": "Implementation and technical onboarding",
+    "eyebrow": "For implementation and onboarding teams",
+    "headline": "I help new customers get set up, and check that it works.",
+    "intro": "I've set up customer accounts, coordinated onboarding handoffs and used a TMS and CRM on the job. In my own software projects, I write the requirements, test the full user journey and track defects until they're fixed.",
+    "description": "Implementation and technical onboarding experience: requirements, customer onboarding, data validation, acceptance testing and documentation, each linked to its evidence.",
+    "competencies": [
+      "requirements",
+      "onboarding",
+      "data-validation",
+      "acceptance-testing",
+      "troubleshooting",
+      "api-integration",
+      "documentation",
+      "coordination"
+    ],
+    "evidence": [
+      {
+        "study": "venture-odyssey",
+        "why": "Shows how I take a requirement through testing to release."
+      },
+      {
+        "study": "freight-operations-analytics",
+        "why": "Shows how I check data before anyone relies on it."
+      }
+    ],
+    "cta": {
+      "title": "Hiring for implementation or onboarding?",
+      "text": "I can walk you through a requirement, how I tested it and what I would do differently."
+    },
+    "resumes": [
+      "saas-implementation",
+      "logistics-tms"
+    ]
+  },
+  {
+    "slug": "operations",
+    "nav": "Operations",
+    "cardText": "Process design, SQL analysis and reporting for business and product teams.",
+    "title": "Business and product operations",
+    "eyebrow": "For business and product operations teams",
+    "headline": "I find where a process breaks and help fix it.",
+    "intro": "I've worked inside freight, enrollment and clinical data processes, and designed the workflows for a small business of my own. I use SQL and Python to find out what's happening, then write down the fix so other people can follow it.",
+    "description": "Business and product operations experience: process improvement, SQL and Python analysis, reporting, workflow automation and stakeholder communication, each linked to its evidence.",
+    "competencies": [
+      "process-improvement",
+      "sql-python",
+      "reporting",
+      "automation",
+      "stakeholders",
+      "product-operations",
+      "problem-solving"
+    ],
+    "evidence": [
+      {
+        "study": "freight-operations-analytics",
+        "why": "Shows how I get from a raw file to a recommendation."
+      },
+      {
+        "study": "ai-assisted-workflows",
+        "why": "Shows how I design a process and control its risks."
+      }
+    ],
+    "cta": {
+      "title": "Hiring for operations or analytics?",
+      "text": "Bring a messy process or a number nobody trusts. I can talk through how I would approach it."
+    },
+    "resumes": [
+      "ai-data-operations",
+      "logistics-tms"
+    ]
+  },
+  {
+    "slug": "startups",
+    "nav": "Startups",
+    "cardText": "Independent execution for small teams that need several jobs covered.",
+    "title": "Operations at early-stage startups",
+    "eyebrow": "For early-stage startups",
+    "headline": "I take loosely defined work and get it finished.",
+    "intro": "I've taken two products from an idea to a public website and run a small business, alongside jobs in freight, enrollment and clinical support. For a small team, I can cover implementation, operations and product work, and document it as I go.",
+    "description": "Startup operations experience: independent execution, zero-to-one product work, commercial judgment and AI-assisted workflows, each linked to its evidence.",
+    "competencies": [
+      "independent",
+      "zero-to-one",
+      "commercial",
+      "prototyping",
+      "ai-workflows",
+      "product-measurement",
+      "ownership",
+      "adaptability"
+    ],
+    "evidence": [
+      {
+        "study": "venture-odyssey",
+        "why": "Shows an idea taken to a live product."
+      },
+      {
+        "study": "maelstrom",
+        "why": "Shows a scope decision made on cost and risk."
+      }
+    ],
+    "cta": {
+      "title": "Building something early?",
+      "text": "Tell me what keeps slipping. I can tell you whether I am the right person for it."
+    },
+    "resumes": [
+      "saas-implementation",
+      "ai-data-operations"
+    ]
+  }
+]

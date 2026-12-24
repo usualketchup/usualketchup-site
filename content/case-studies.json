@@ -21,7 +21,7 @@
       },
       {
         "label": "Relevant to",
-        "value": "Logistics Systems / TMS Analyst, BI and Data Analyst, Business Systems Analyst"
+        "value": "Business operations, data and BI analysis, logistics and TMS"
       }
     ],
     "metrics": [
@@ -254,16 +254,46 @@
         "status": "In progress",
         "basis": "Not yet built or validated"
       }
+    ],
+    "method": [
+      {
+        "area": "Product decisions I owned",
+        "detail": "The question to answer, and stopping at a recommendation to review one lane instead of ranking carriers overall."
+      },
+      {
+        "area": "Requirements I defined",
+        "detail": "Written definitions for each KPI, and the rules that reject a bad record."
+      },
+      {
+        "area": "Technical decisions I evaluated",
+        "detail": "One row per shipment in a star schema, and costs stored as whole cents so totals reconcile exactly."
+      },
+      {
+        "area": "AI-assisted implementation",
+        "detail": "AI tools helped write the Python, SQL and web report."
+      },
+      {
+        "area": "Testing and validation",
+        "detail": "Eight broken records planted on purpose, and every KPI recalculated from the raw file."
+      },
+      {
+        "area": "Deployment and maintenance",
+        "detail": "It runs on demand with simulated data. It has never been used in a live operation."
+      },
+      {
+        "area": "Lessons learned",
+        "detail": "Most reporting arguments are about the denominator, so define it before writing the query."
+      }
     ]
   },
   {
     "slug": "venture-odyssey",
     "number": "02",
     "name": "Venture Odyssey",
-    "tag": "SaaS implementation",
+    "tag": "Own SaaS product · Product operations",
     "status": "In development",
     "inProgress": true,
-    "cardStat": "React · React Native · FastAPI · PostgreSQL",
+    "cardStat": "15+ sign-ups · 100+ quests (self-reported)",
     "disclosure": "Self-directed product, Aug 2026 to present. The case study focuses on implementation and product operations. Usage figures are my own counts, not audited results.",
     "finance": false,
     "facts": [
@@ -277,7 +307,7 @@
       },
       {
         "label": "Relevant to",
-        "value": "SaaS Implementation Specialist, Business Systems Analyst, Technical and Product Operations"
+        "value": "Implementation, technical onboarding, product operations"
       }
     ],
     "metrics": [
@@ -491,7 +521,75 @@
         "basis": "Shows the method, not a logged test run"
       }
     ],
-    "extendsProject": true
+    "extendsProject": true,
+    "method": [
+      {
+        "area": "Product decisions I owned",
+        "detail": "Who it is for (first-time founders), showing one clear next step at a time, and asking users to talk to real customers before they build."
+      },
+      {
+        "area": "Requirements I defined",
+        "detail": "Onboarding goes from the user’s idea, to an account, to a first route. Progress must still be there after signing out and back in, on any device."
+      },
+      {
+        "area": "Technical decisions I evaluated",
+        "detail": "Using one FastAPI and PostgreSQL backend for web and mobile, so a user’s progress is stored in one place."
+      },
+      {
+        "area": "AI-assisted implementation",
+        "detail": "AI coding tools wrote application code from tasks I scoped. I reviewed behavior and results. I did not hand-code the whole application."
+      },
+      {
+        "area": "Testing and validation",
+        "detail": "I walk the full journey: onboarding, sign-in, completing a quest and returning to saved progress. A defect is reproduced before it is fixed, and retested before it is closed."
+      },
+      {
+        "area": "Deployment and maintenance",
+        "detail": "The web version is live, with public privacy, terms, refund and support pages. No app store release is claimed."
+      },
+      {
+        "area": "Lessons learned",
+        "detail": "Most of the work is what users never see, such as keeping their data secure and getting tests to pass in production."
+      }
+    ],
+    "work": [
+      {
+        "area": "Onboarding workflow",
+        "detail": "Three steps: starting point, account, first route",
+        "status": "Verified",
+        "basis": "Live site and screenshot"
+      },
+      {
+        "area": "Deployment",
+        "detail": "Public web release",
+        "status": "Verified",
+        "basis": "Live site"
+      },
+      {
+        "area": "Privacy and data management",
+        "detail": "Privacy, terms, refund and support pages. Data export, deletion and recovery are on the release checklist",
+        "status": "Self-reported",
+        "basis": "The pages are public. The checklist is not published"
+      },
+      {
+        "area": "Sign-in and saved progress",
+        "detail": "Account creation, login and restoring a user’s place",
+        "status": "Self-reported",
+        "basis": "Login is public. Test records are not published"
+      },
+      {
+        "area": "Error investigation",
+        "detail": "Reproduce, rank, fix, retest",
+        "status": "Self-reported",
+        "basis": "No defect log is published"
+      },
+      {
+        "area": "Technical documentation",
+        "detail": "Functional specs, acceptance criteria and test procedures",
+        "status": "Self-reported",
+        "basis": "Example acceptance test below"
+      }
+    ]
   },
   {
     "slug": "maelstrom",
@@ -514,7 +612,7 @@
       },
       {
         "label": "Relevant to",
-        "value": "BI and Data Analyst, Business Systems Analyst, Technical Operations Analyst"
+        "value": "Data analysis, product operations, quality assurance"
       }
     ],
     "metrics": [
@@ -715,16 +813,84 @@
         "basis": "My query for Maelstrom. Its logic was checked on PostgreSQL 16 with made-up rows"
       }
     ],
-    "extendsProject": true
+    "extendsProject": true,
+    "method": [
+      {
+        "area": "Product decisions I owned",
+        "detail": "Keeping the product to historical review. Live signals bring legal and regulatory costs that made no sense at this stage."
+      },
+      {
+        "area": "Requirements I defined",
+        "detail": "Every result shows its sample size, data quality and modeled costs, and says so when the evidence is too thin."
+      },
+      {
+        "area": "Technical decisions I evaluated",
+        "detail": "Using a rules-based system for the coach’s explanations, so the same result always gets the same explanation and can be audited."
+      },
+      {
+        "area": "AI-assisted implementation",
+        "detail": "AI coding tools wrote application code from tasks I scoped. I did not hand-code the whole application or write every test."
+      },
+      {
+        "area": "Testing and validation",
+        "detail": "Fixed test data with known answers, plus a regression suite of 600+ tests by my own count. If a number moves, a test should say so."
+      },
+      {
+        "area": "Deployment and maintenance",
+        "detail": "Hosted on Render, with historical market data from Massive. I now maintain it on the side."
+      },
+      {
+        "area": "Lessons learned",
+        "detail": "Knowing where to stop matters. A smaller product that is honest about its evidence is easier to run and to trust."
+      }
+    ],
+    "work": [
+      {
+        "area": "Data validation",
+        "detail": "Checks for gaps and duplicates, with a quality score on each result",
+        "status": "Verified",
+        "basis": "Strategy Desk screenshot"
+      },
+      {
+        "area": "Usage limits",
+        "detail": "A weekly replay allowance on the free plan",
+        "status": "Verified",
+        "basis": "Strategy Desk screenshot"
+      },
+      {
+        "area": "Deployment",
+        "detail": "Public web release on Render",
+        "status": "Verified",
+        "basis": "Live site"
+      },
+      {
+        "area": "Third-party integration",
+        "detail": "Historical price data from the Massive API",
+        "status": "Self-reported",
+        "basis": "The integration code is private"
+      },
+      {
+        "area": "Quality assurance",
+        "detail": "Regression suite run against fixed test data",
+        "status": "Self-reported",
+        "basis": "No test report is published"
+      },
+      {
+        "area": "Reporting",
+        "detail": "Weekly cohort query across users, usage and subscriptions",
+        "status": "Self-reported",
+        "basis": "Query shown below, without results"
+      }
+    ]
   },
   {
     "slug": "ai-assisted-workflows",
     "number": "04",
-    "name": "AI-Assisted Workflow Execution",
-    "tag": "Operations · Automation",
+    "name": "Workflow Design and Verification",
+    "tag": "Operations · Process design",
     "status": "Working method",
     "inProgress": false,
-    "summary": "How I turn a vague request into scoped tasks, hand the right parts to AI agents, and check the output against source data before anyone relies on it.",
+    "summary": "How I turn a vague request into scoped work with clear pass and fail criteria, decide what a person or an AI tool should do, and check the result before anyone relies on it.",
     "cardStat": "4 workflows · 14 campaigns coordinated",
     "disclosure": "This describes how I work, with examples from my own projects. It is not a claim of an automation system deployed at an enterprise.",
     "finance": false,
@@ -739,7 +905,7 @@
       },
       {
         "label": "Relevant to",
-        "value": "AI Workflow Automation Specialist, Technical and Product Operations, SaaS Implementation"
+        "value": "Business operations, product operations, implementation"
       }
     ],
     "metrics": [

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Fragment } from "react";
 import Link from "next/link";
 import { caseStudies, type Block, type CaseStudy } from "@/content";
 import FreightExplorer from "@/components/FreightExplorer";
@@ -78,6 +79,44 @@ function BlockView({ block, study }: { block: Block; study: CaseStudy }) {
   }
 }
 
+function Status({ status }: { status: string }) {
+  return <span className={`status ${status.toLowerCase().replace(" ", "-")}`}>{status}</span>;
+}
+
+function Method({ study }: { study: CaseStudy }) {
+  return (
+    <>
+      {study.work && (
+        <section className="study-section">
+          <h2>Implementation and operations work</h2>
+          <div className="study-body">
+            <div className="scroll" tabIndex={0} role="region" aria-label="Implementation and operations work, with evidence">
+              <table className="data wide">
+                <thead><tr><th scope="col">Area</th><th scope="col">What it covers</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+                <tbody>
+                  {study.work.map((w) => (
+                    <tr key={w.area}><th scope="row">{w.area}</th><td>{w.detail}</td><td><Status status={w.status} /></td><td>{w.basis}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+      {study.method && (
+        <section className="study-section">
+          <h2>Who did what</h2>
+          <div className="study-body">
+            <dl className="method">
+              {study.method.map((m) => <div key={m.area}><dt>{m.area}</dt><dd>{m.detail}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
 export default function CaseStudyView({ study }: { study: CaseStudy }) {
   const next = caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
   return (
@@ -120,12 +159,15 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
       )}
 
       {study.sections.map((s) => (
-        <section className="study-section" key={s.title}>
-          <h2>{s.title}</h2>
-          <div className="study-body">
-            {s.blocks.map((b, i) => <BlockView key={i} block={b} study={study} />)}
-          </div>
-        </section>
+        <Fragment key={s.title}>
+          <section className="study-section">
+            <h2>{s.title}</h2>
+            <div className="study-body">
+              {s.blocks.map((b, i) => <BlockView key={i} block={b} study={study} />)}
+            </div>
+          </section>
+          {s.title === "Implementation" && <Method study={study} />}
+        </Fragment>
       ))}
 
       <section className="study-section">
@@ -143,7 +185,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
                 {study.claims.map((c) => (
                   <tr key={c.claim}>
                     <th scope="row">{c.claim}</th>
-                    <td><span className={`status ${c.status.toLowerCase().replace(" ", "-")}`}>{c.status}</span></td>
+                    <td><Status status={c.status} /></td>
                     <td>{c.basis}</td>
                   </tr>
                 ))}

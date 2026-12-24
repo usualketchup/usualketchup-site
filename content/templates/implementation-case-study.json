@@ -1,0 +1,238 @@
+{
+  "slug": "implementation-template",
+  "kind": "implementation",
+  "draft": true,
+  "number": "05",
+  "name": "[Project name]",
+  "tag": "SaaS implementation",
+  "status": "Simulated project",
+  "inProgress": true,
+  "summary": "[One sentence: who the fictional customer is, what they are moving from and to, and what had to be true at go-live.]",
+  "cardStat": "[One figure you can show the source for]",
+  "disclosure": "Simulated implementation. The customer, its people and its data are fictional. This is not paid client work.",
+  "finance": false,
+  "facts": [
+    {
+      "label": "My role",
+      "value": "[What you did yourself, and what AI tools did]"
+    },
+    {
+      "label": "Systems",
+      "value": "[From spreadsheets to which platform]"
+    },
+    {
+      "label": "Relevant to",
+      "value": "Implementation, technical onboarding"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "[n]",
+      "label": "records migrated",
+      "detail": "[accepted / rejected]"
+    },
+    {
+      "value": "[n of n]",
+      "label": "acceptance tests passed",
+      "detail": "[link to the log]"
+    },
+    {
+      "value": "[n]",
+      "label": "open issues at go-live",
+      "detail": "[severity]"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Discovery and requirements",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[The current situation, who was interviewed and what they need.]"
+        },
+        {
+          "type": "table",
+          "caption": "Requirements",
+          "head": [
+            "ID",
+            "Requirement",
+            "Priority",
+            "How it will be tested"
+          ],
+          "rows": [
+            [
+              "[R1]",
+              "[Requirement]",
+              "[Must / Should / Could]",
+              "[Test ID]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Process mapping",
+      "blocks": [
+        {
+          "type": "flow",
+          "label": "Current process",
+          "steps": [
+            {
+              "title": "[Step]",
+              "detail": "[Who does it, in what tool]"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[What changes in the new process, and why.]"
+        }
+      ]
+    },
+    {
+      "title": "Implementation planning",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Plan and risks",
+          "head": [
+            "Phase",
+            "Owner",
+            "Exit criteria",
+            "Main risk"
+          ],
+          "rows": [
+            [
+              "[Phase]",
+              "[Owner]",
+              "[Criteria]",
+              "[Risk and response]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Data migration",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Field mapping",
+          "head": [
+            "Source column",
+            "Target field",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "[Column]",
+              "[Field]",
+              "[Transformation or default]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SQL validation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Row counts, totals and spot checks before and after loading.]"
+        },
+        {
+          "type": "table",
+          "caption": "Reconciliation",
+          "head": [
+            "Check",
+            "Source",
+            "Target",
+            "Result"
+          ],
+          "rows": [
+            [
+              "[Check]",
+              "[n]",
+              "[n]",
+              "[Pass / Fail]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "API integration",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[What connects, how errors are retried and what is logged.]"
+        }
+      ]
+    },
+    {
+      "title": "User acceptance testing",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Test log",
+          "head": [
+            "Test",
+            "Requirement",
+            "Expected",
+            "Actual",
+            "Result"
+          ],
+          "rows": [
+            [
+              "[T1]",
+              "[R1]",
+              "[Expected]",
+              "[Actual]",
+              "[Pass / Fail]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Training and documentation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Who was trained on what, and a link to the guide.]"
+        }
+      ]
+    },
+    {
+      "title": "Go-live readiness",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "[Checklist item, owner and status]",
+            "[Rollback plan]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Post-launch analysis",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[What was measured, for how long, and what would change next time.]"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    "[Only skills this project shows]"
+  ],
+  "claims": [
+    {
+      "claim": "[Claim]",
+      "status": "In progress",
+      "basis": "[Where the proof is]"
+    }
+  ]
+}

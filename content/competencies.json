@@ -1,0 +1,253 @@
+[
+  {
+    "id": "requirements",
+    "name": "Requirements gathering",
+    "text": "Assessed what business customers needed to ship and matched it to LTL or FTL service. For my own product, I turn needs into functional specs with acceptance criteria.",
+    "experience": [
+      "priority1",
+      "venture-odyssey"
+    ],
+    "studies": [
+      "venture-odyssey"
+    ]
+  },
+  {
+    "id": "onboarding",
+    "name": "Customer onboarding",
+    "text": "Set up new freight customer accounts and followed up on service. Coordinated onboarding handoffs from an enrollment pipeline of 150+ prospects a week.",
+    "experience": [
+      "priority1",
+      "elevated-tech"
+    ],
+    "studies": []
+  },
+  {
+    "id": "data-validation",
+    "name": "Data validation",
+    "text": "Set the rules for rejecting bad shipment records, then tested them with eight planted errors. All eight were caught and no KPI moved.",
+    "experience": [],
+    "studies": [
+      "freight-operations-analytics"
+    ]
+  },
+  {
+    "id": "acceptance-testing",
+    "name": "Acceptance testing",
+    "text": "Define what passing and failing look like, then test the whole journey from sign-up to saved progress. This has been on my own product, not with a customer’s users.",
+    "experience": [
+      "venture-odyssey"
+    ],
+    "studies": [
+      "venture-odyssey"
+    ]
+  },
+  {
+    "id": "troubleshooting",
+    "name": "Technical troubleshooting",
+    "text": "Reproduce a defect first, rank it, then retest after the fix. I also escalated delivery risks on live customer handoffs.",
+    "experience": [
+      "venture-odyssey",
+      "elevated-tech"
+    ],
+    "studies": [
+      "venture-odyssey"
+    ]
+  },
+  {
+    "id": "api-integration",
+    "name": "API integration",
+    "text": "Directed the integration of a third-party market data API, with checks for gaps, duplicates and coverage before a result is shown.",
+    "experience": [
+      "maelstrom"
+    ],
+    "studies": [
+      "maelstrom"
+    ]
+  },
+  {
+    "id": "documentation",
+    "name": "Documentation",
+    "text": "Wrote standard operating procedures so that campaign launches could be repeated without relying on memory.",
+    "experience": [
+      "growadvisor"
+    ],
+    "studies": [
+      "ai-assisted-workflows"
+    ]
+  },
+  {
+    "id": "coordination",
+    "name": "Project coordination",
+    "text": "Coordinated deliverables across 14 campaigns. Earned the Google Project Management certificate in December 2025.",
+    "experience": [
+      "growadvisor",
+      "google-pm"
+    ],
+    "studies": [
+      "ai-assisted-workflows"
+    ]
+  },
+  {
+    "id": "process-improvement",
+    "name": "Business process improvement",
+    "text": "Designed four workflows covering onboarding, campaign execution, qualification and reporting, each with a written procedure.",
+    "experience": [
+      "growadvisor"
+    ],
+    "studies": [
+      "ai-assisted-workflows"
+    ]
+  },
+  {
+    "id": "sql-python",
+    "name": "SQL, Python and R",
+    "text": "Used SQL in freight operations. The work samples here are a SQL cohort query with window functions and an AI-assisted Python validation pipeline. I use R too, but haven’t published a sample.",
+    "experience": [
+      "priority1",
+      "maelstrom"
+    ],
+    "studies": [
+      "maelstrom",
+      "freight-operations-analytics"
+    ]
+  },
+  {
+    "id": "automation",
+    "name": "Workflow automation",
+    "text": "Coordinated CRM automation as part of four operating workflows, with the manual steps written down first.",
+    "experience": [
+      "growadvisor"
+    ],
+    "studies": [
+      "ai-assisted-workflows"
+    ]
+  },
+  {
+    "id": "reporting",
+    "name": "Reporting and analytics",
+    "text": "Defined each KPI in writing, reconciled every total to the source file, and built an interactive report that traces late deliveries to a single lane.",
+    "experience": [],
+    "studies": [
+      "freight-operations-analytics"
+    ]
+  },
+  {
+    "id": "stakeholders",
+    "name": "Stakeholder communication",
+    "text": "Reported behavioral data trends to supervising clinicians, and recommended freight services to business customers based on need and price.",
+    "experience": [
+      "aba-shine",
+      "priority1"
+    ],
+    "studies": []
+  },
+  {
+    "id": "product-operations",
+    "name": "Product operations",
+    "text": "Run the roadmap, issue triage, testing and release checklist for a live web product.",
+    "experience": [
+      "venture-odyssey"
+    ],
+    "studies": [
+      "venture-odyssey"
+    ]
+  },
+  {
+    "id": "problem-solving",
+    "name": "Operational problem-solving",
+    "text": "Narrow a broad complaint to something a team can act on. In the freight project, “replace this carrier” became “review one lane first.”",
+    "experience": [],
+    "studies": [
+      "freight-operations-analytics"
+    ]
+  },
+  {
+    "id": "independent",
+    "name": "Independent execution",
+    "text": "Took two products from an idea to a public website, owning the scope, testing and release.",
+    "experience": [
+      "venture-odyssey",
+      "maelstrom"
+    ],
+    "studies": [
+      "venture-odyssey",
+      "maelstrom"
+    ]
+  },
+  {
+    "id": "zero-to-one",
+    "name": "Zero-to-one product development",
+    "text": "Built the first version of Venture Odyssey in about two months. It has 15+ sign-ups and 100+ completed quests by my own count.",
+    "experience": [
+      "venture-odyssey"
+    ],
+    "studies": [
+      "venture-odyssey"
+    ]
+  },
+  {
+    "id": "commercial",
+    "name": "Commercial awareness",
+    "text": "Kept Maelstrom review-only because live trade signals bring legal and regulatory costs that made no sense at its size. It has 12 users, 2 of them paying, by my own count.",
+    "experience": [
+      "maelstrom"
+    ],
+    "studies": [
+      "maelstrom"
+    ]
+  },
+  {
+    "id": "prototyping",
+    "name": "Rapid prototyping",
+    "text": "Turn a question into something people can click. The freight report on this site is a working prototype built ahead of a Power BI version.",
+    "experience": [],
+    "studies": [
+      "freight-operations-analytics"
+    ]
+  },
+  {
+    "id": "ai-workflows",
+    "name": "AI-assisted workflows",
+    "text": "Give AI tools small, well-defined tasks, and check the output against tests or source data before relying on it.",
+    "experience": [
+      "venture-odyssey"
+    ],
+    "studies": [
+      "ai-assisted-workflows"
+    ]
+  },
+  {
+    "id": "product-measurement",
+    "name": "Product measurement",
+    "text": "Defined activation, engagement, conversion and retention for a small product and wrote the SQL to track them. I don’t claim experiment results from it.",
+    "experience": [
+      "maelstrom"
+    ],
+    "studies": [
+      "maelstrom"
+    ]
+  },
+  {
+    "id": "ownership",
+    "name": "Cross-functional ownership",
+    "text": "Cover requirements, testing, documentation and release on the same product without waiting for a handoff.",
+    "experience": [
+      "venture-odyssey",
+      "growadvisor"
+    ],
+    "studies": [
+      "venture-odyssey"
+    ]
+  },
+  {
+    "id": "adaptability",
+    "name": "Adaptability under uncertainty",
+    "text": "Have worked in clinical data collection, enrollment and freight, learning the tools and vocabulary each time.",
+    "experience": [
+      "aba-shine",
+      "elevated-tech",
+      "priority1"
+    ],
+    "studies": []
+  }
+]

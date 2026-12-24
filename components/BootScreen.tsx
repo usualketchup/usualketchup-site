@@ -2,9 +2,9 @@
 // content underneath is already loaded and indexable. Skipped on repeat visits in
 // the same session and for people who prefer reduced motion.
 const lines = [
-  { cmd: "mapping workflows", tag: "OPERATIONS" },
-  { cmd: "validating records", tag: "DATA" },
-  { cmd: "loading models", tag: "AI" },
+  { cmd: "asking who uses it", tag: "PEOPLE" },
+  { cmd: "mapping the workflow", tag: "PROCESS" },
+  { cmd: "checking the system", tag: "TECHNOLOGY" },
 ];
 
 export default function BootScreen() {
@@ -12,7 +12,7 @@ export default function BootScreen() {
     <div className="boot" aria-hidden="true">
       <div className="boot-inner">
         <div className="boot-head">
-          <span>usualketchup</span>
+          <span>Ujwal Kashyap</span>
           <span className="boot-dim">// boot sequence</span>
         </div>
         <div className="boot-lines">

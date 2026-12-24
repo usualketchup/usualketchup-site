@@ -5,7 +5,7 @@ import { isPlaceholder } from "@/content";
 export default function Nav({ current }: { current?: "home" | "work" | "media-kit" }) {
   return (
     <nav className="nav" aria-label="Main">
-      <Link href="/">{site.handle}</Link>
+      <Link href="/">{site.name}</Link>
       <div className="nav-links">
         <Link href="/work" aria-current={current === "work" ? "page" : undefined}>Case studies</Link>
         <Link href="/#path">Experience</Link>
