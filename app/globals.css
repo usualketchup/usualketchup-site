@@ -190,6 +190,30 @@ a.card:hover .shot img { transform: scale(1.03); }
 .case.has-gallery { max-width: 1000px; }
 .stat-line { font-family: var(--mono); font-size: 13px; color: var(--text); border-left: 2px solid var(--accent); padding-left: 10px; margin-top: -6px; }
 
+.ruled { border-top: 1px solid var(--line-strong); padding-top: 20px; }
+.story { gap: 20px; border-top: 1px solid var(--line-strong); padding-top: 24px; }
+.story p { margin: 0; max-width: 680px; font-size: 17px; line-height: 1.7; color: #c4c7cc; }
+.row-group + .row-group { margin-top: 48px; }
+.row-group h3 { margin: 0 0 16px; font-weight: 400; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+/* audience pages */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.skill { background: var(--panel); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.skill h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.skill p { margin: 0; font-size: 15px; line-height: 1.6; color: #c4c7cc; }
+.skill .from { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.skill .from a { color: var(--accent); }
+.skill .from a:hover { text-decoration: underline; }
+.why { display: flex; flex-direction: column; gap: 14px; }
+.why > p { margin: 0; font-size: 16px; line-height: 1.6; color: #c4c7cc; }
+.why .card { flex: 1; }
+.method { margin: 0; display: flex; flex-direction: column; }
+.method > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; padding: 22px 0; border-top: 1px solid var(--line); }
+.method dt { font-weight: 600; line-height: 1.5; }
+.method dd { margin: 0; max-width: 680px; line-height: 1.65; color: #c4c7cc; }
+.method > div:first-child { border-top: 0; padding-top: 0; }
+
 /* skip link */
 .skip { position: absolute; left: 16px; top: -60px; z-index: 110; background: var(--accent); color: var(--bg); padding: 10px 16px; font-weight: 600; }
 .skip:focus { top: 16px; color: var(--bg); }
@@ -237,6 +261,7 @@ a.card:hover .shot img { transform: scale(1.03); }
 .scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
 .scroll:focus-visible, pre:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .data { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.data.wide { min-width: 720px; }
 .data caption { text-align: left; padding: 14px 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .data th, .data td { text-align: left; vertical-align: top; padding: 12px 16px; border-top: 1px solid var(--line); }
 .data thead th { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); }
@@ -296,6 +321,7 @@ figcaption.cap { font-family: var(--mono); font-size: 12px; line-height: 1.6; co
 }
 @media (max-width: 640px) {
   .nav-links { gap: 8px 20px; }
+  .method > div { grid-template-columns: minmax(0, 1fr); }
   .venn .c1 { padding-right: 40px; }
   .venn .c2 { padding-left: 40px; }
   .shot .preview { padding: 40px 16px 16px; }

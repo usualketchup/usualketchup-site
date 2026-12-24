@@ -35,9 +35,26 @@ assert.deepEqual([sierra.rate, sierra.delivered - sierra.onTime], ["85.92", 39])
 const vegas = totals({ carrier: "Sierra Haul", mode: "LTL", destination: "Las Vegas" });
 assert.deepEqual([vegas.delivered, vegas.onTime, vegas.rate], [36, 26, "72.22"]);
 
-const sections = ["Business problem", "Technical approach", "Implementation", "Evidence", "Outcomes", "Limitations"];
-for (const s of studies) {
-  assert.deepEqual(s.sections.map((x) => x.title), sections, s.slug);
+const template = read("templates/implementation-case-study.json");
+const timeline = read("timeline.json");
+const competencies = read("competencies.json");
+const audiences = read("audiences.json");
+
+const sections = ["Business problem", "Technical approach", "Implementation", "Evidence", "Outcomes", "Scope and assumptions"];
+// Rollout case studies use ten stages. The unfinished template must stay a draft.
+const stages = [
+  "Discovery and requirements", "Process mapping", "Implementation planning", "Data migration", "SQL validation",
+  "API integration", "User acceptance testing", "Training and documentation", "Go-live readiness", "Post-launch analysis",
+];
+const methodAreas = [
+  "Product decisions I owned", "Requirements I defined", "Technical decisions I evaluated", "AI-assisted implementation",
+  "Testing and validation", "Deployment and maintenance", "Lessons learned",
+];
+assert.equal(template.draft, true);
+for (const s of [...studies, template]) {
+  assert.deepEqual(s.sections.map((x) => x.title), s.kind === "implementation" ? stages : sections, s.slug);
+  if (s.method) assert.deepEqual(s.method.map((m) => m.area), methodAreas, s.slug);
+  if (!s.draft) assert.ok(!JSON.stringify(s).includes('"['), `placeholder left in ${s.slug}`);
   if (s.extendsProject) assert.ok(projects.some((p) => p.slug === s.slug), `no project for ${s.slug}`);
 }
 for (const src of projects.flatMap((p) => [p.image, ...p.gallery.map((g) => g.src)]).filter(Boolean)) {
@@ -46,4 +63,17 @@ for (const src of projects.flatMap((p) => [p.image, ...p.gallery.map((g) => g.sr
 for (const r of site.resumes) {
   assert.ok(existsSync(new URL(`../public${r.file}`, import.meta.url)), `missing résumé ${r.file}`);
 }
-console.log(`ok: freight figures reconcile, ${studies.length} case studies complete`);
+
+// Every competency points to real experience or a published case study.
+const has = (list, key, value, where) => assert.ok(list.some((x) => x[key] === value), `${where}: unknown ${value}`);
+for (const c of competencies) {
+  assert.ok(c.experience.length + c.studies.length > 0, `no evidence for ${c.id}`);
+  c.experience.forEach((id) => has(timeline, "id", id, c.id));
+  c.studies.forEach((slug) => has(studies.filter((s) => !s.draft), "slug", slug, c.id));
+}
+for (const a of audiences) {
+  a.competencies.forEach((id) => has(competencies, "id", id, a.slug));
+  a.evidence.forEach((e) => has(studies.filter((s) => !s.draft), "slug", e.study, a.slug));
+  a.resumes.forEach((id) => has(site.resumes, "id", id, a.slug));
+}
+console.log(`ok: freight figures reconcile, ${studies.length} case studies complete, ${competencies.length} competencies backed by evidence`);

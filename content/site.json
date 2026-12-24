@@ -1,15 +1,15 @@
 {
   "name": "Ujwal Kashyap",
   "handle": "usualketchup",
-  "eyebrow": "Ujwal Kashyap · Systems & analytics · Los Angeles",
+  "eyebrow": "Technical Operations · Implementation · Product Development",
   "headline": {
-    "before": "I turn complex operational requirements into ",
-    "accent1": "reliable workflows",
-    "middle": " and ",
-    "accent2": "decision-ready data",
+    "before": "I help businesses turn ",
+    "accent1": "complex problems",
+    "middle": " into ",
+    "accent2": "working systems",
     "after": "."
   },
-  "intro": "UC Berkeley graduate with freight, TMS and SQL experience, plus hands-on SaaS implementation, analytics and AI-assisted delivery. Every case study shows how the work was checked.",
+  "intro": "I'm Ujwal, a UC Berkeley cognitive science graduate with experience in customer-facing operations, freight, analytics and AI-assisted product development. I work where people, process and technology meet: putting systems in place, checking that they work, and improving them.",
   "portrait": {
     "src": "/images/ujwal-kashyap.jpg",
     "alt": "Ujwal Kashyap"
@@ -48,31 +48,38 @@
     "title": "[Week N]: what shipped, what broke, the real numbers",
     "url": "#"
   },
-  "description": "Implementation and business systems analyst in Los Angeles. Case studies in freight analytics, SaaS implementation, SQL and data quality, and AI-assisted workflows.",
+  "description": "Ujwal Kashyap works in technical operations and implementation in Los Angeles, with experience in customer-facing operations, freight, SQL analysis and AI-assisted product development.",
   "linkedin": "https://www.linkedin.com/in/ujwal-kashyap/",
   "resumes": [
     {
+      "id": "logistics-tms",
       "label": "Logistics & TMS",
       "detail": "Logistics systems and transportation analyst roles",
       "file": "/resumes/ujwal-kashyap-logistics-tms-resume.pdf"
     },
     {
+      "id": "saas-implementation",
       "label": "SaaS implementation",
       "detail": "Implementation and business systems analyst roles",
       "file": "/resumes/ujwal-kashyap-saas-implementation-resume.pdf"
     },
     {
+      "id": "ai-data-operations",
       "label": "AI & data operations",
       "detail": "AI workflow automation and data operations roles",
       "file": "/resumes/ujwal-kashyap-ai-data-operations-resume.pdf"
     }
   ],
   "roles": [
-    "Logistics Systems / TMS Analyst",
-    "SaaS Implementation Specialist",
-    "Business Systems Analyst",
-    "BI and Data Analyst",
-    "AI Workflow Automation Specialist",
-    "Technical and Product Operations Analyst"
+    "Implementation and technical onboarding",
+    "Business and product operations",
+    "Business systems and data analysis",
+    "Operations at early-stage startups"
+  ],
+  "title": "Technical Operations & Implementation",
+  "story": [
+    "I studied cognitive science, which is about how people take in information, make decisions and make mistakes. Since then I've worked with business systems from several sides.",
+    "I recorded behavioral data that clinicians used to review cases. I kept an enrollment pipeline moving in a CRM. I quoted LTL and FTL freight with a TMS and set up new customer accounts. I also ran a small business and built two software products, using AI coding tools to move faster. I wrote the requirements, tested the results and saw each defect through to a fix.",
+    "That's why I look at a system from the user's side first. A process only works if the people in it understand it, and a report only helps if someone can trust the number. I want to help organizations put systems like that in place and keep improving them."
   ]
 }

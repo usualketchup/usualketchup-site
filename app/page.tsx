@@ -2,16 +2,23 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import site from "@/content/site.json";
-import timeline from "@/content/timeline.json";
+import BootScreen from "@/components/BootScreen";
 import CaseStudyCard from "@/components/CaseStudyCard";
-import { caseStudies, featured, isPlaceholder } from "@/content";
+import { audiences, caseStudies, isPlaceholder, timeline } from "@/content";
 
 const hasLog = !isPlaceholder(site.latestLog.title);
+
+const experience = [
+  ["Employment", ["employment"]],
+  ["Own products and business", ["product", "business"]],
+  ["Education", ["education"]],
+] as const;
 
 export default function Home() {
   const h = site.headline;
   return (
     <div className="wrap">
+      <BootScreen />
       <Nav current="home" />
       <main id="main">
 
@@ -29,10 +36,26 @@ export default function Home() {
           </div>
         </div>
         <div className="venn">
-          <div className="circle c1" aria-hidden="true">OPERATIONS</div>
-          <div className="circle c2" aria-hidden="true">DATA</div>
-          <div className="circle c3" aria-hidden="true">AI</div>
+          <div className="circle c1" aria-hidden="true">PEOPLE</div>
+          <div className="circle c2" aria-hidden="true">PROCESS</div>
+          <div className="circle c3" aria-hidden="true">TECHNOLOGY</div>
           <img className="portrait" src={site.portrait.src} alt={site.portrait.alt} width={176} height={176} />
+        </div>
+      </section>
+
+      <section className="section" id="focus">
+        <div className="section-head">
+          <h2>Where I fit</h2>
+          <span className="label muted">Choose your team</span>
+        </div>
+        <div className="resumes">
+          {audiences.map((a) => (
+            <Link key={a.slug} href={`/${a.slug}`}>
+              <span className="title">{a.title}</span>
+              <span className="detail">{a.cardText}</span>
+              <span className="label accent">See the evidence →</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -44,12 +67,15 @@ export default function Home() {
         <div className="cards two">
           {caseStudies.map((c) => <CaseStudyCard key={c.slug} study={c} />)}
         </div>
-        {featured.map((p) => (
-          <Link key={p.slug} href={`/work/${p.slug}`} className="also">
-            <span>Also building: <b>{p.name}</b></span>
-            <span>{p.summary}</span>
-          </Link>
-        ))}
+      </section>
+
+      <section className="split" id="story" style={{ paddingBottom: 120 }}>
+        <div className="side">
+          <h2 className="h2 ruled">How it fits together</h2>
+        </div>
+        <div className="main story">
+          {site.story.map((p) => <p key={p}>{p}</p>)}
+        </div>
       </section>
 
       <section className="section" id="resumes">
@@ -70,16 +96,21 @@ export default function Home() {
 
       <section className="split" id="path" style={{ paddingBottom: 120 }}>
         <div className="side">
-          <h2 className="h2" style={{ borderTop: "1px solid var(--line-strong)", paddingTop: 20 }}>Experience</h2>
+          <h2 className="h2 ruled">Experience</h2>
         </div>
         <div className="main">
-          {timeline.map((t) => (
-            <div className="row" key={t.title}>
-              <span className="when">{t.when}</span>
-              <div>
-                <div className="title">{t.title}</div>
-                <div className="detail">{t.detail}</div>
-              </div>
+          {experience.map(([label, types]) => (
+            <div className="row-group" key={label}>
+              <h3 className="label accent">{label}</h3>
+              {timeline.filter((t) => (types as readonly string[]).includes(t.type)).map((t) => (
+                <div className="row" key={t.id}>
+                  <span className="when">{t.when}</span>
+                  <div>
+                    <div className="title">{t.title}</div>
+                    <div className="detail">{t.detail}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -103,7 +134,7 @@ export default function Home() {
           <div className="label muted">Open to roles in</div>
           <p style={{ margin: 0, lineHeight: 1.7, color: "#c4c7cc" }}>{site.roles.join(" · ")}</p>
           <div className="socials">
-            {site.socials.map((s) => (
+            {site.socials.filter((s) => ["LinkedIn", "GitHub"].includes(s.label)).map((s) => (
               <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
             ))}
             {site.showMediaKit && <Link href="/media-kit">For brands</Link>}

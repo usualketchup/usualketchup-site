@@ -8,20 +8,20 @@
     "inProgress": true,
     "summary": "Which carriers and lanes are underperforming, and where should an operations team look first? An end-to-end analytics model over 1,200 simulated shipments, from raw file to reconciled KPIs.",
     "cardStat": "1,200 simulated shipments · 91.71% on time",
-    "disclosure": "Simulated portfolio project. Every shipment, carrier and dollar here is fictional. None of it is Priority1 data or performance. The Power BI report is still being built.",
+    "disclosure": "Simulated portfolio project. Every shipment, carrier and dollar here is fictional. None of it is Priority1 data or performance.",
     "finance": false,
     "facts": [
       {
         "label": "My role",
-        "value": "Analyst on an AI-assisted learning project: KPI definitions, data-quality rules, SQL carrier and lane analysis, reconciliation, and turning results into a recommendation"
+        "value": "Analyst on an AI-assisted portfolio project: KPI definitions, data-quality rules, SQL carrier and lane analysis, reconciliation, and turning results into a recommendation"
       },
       {
         "label": "Stack",
-        "value": "Python, SQL, SQLite, star schema. Learning: Power BI, Power Query, DAX"
+        "value": "Python, SQL, SQLite, star schema. Power BI version in progress"
       },
       {
         "label": "Relevant to",
-        "value": "Logistics Systems / TMS Analyst, BI and Data Analyst, Business Systems Analyst"
+        "value": "Business operations, data and BI analysis, logistics and TMS"
       }
     ],
     "metrics": [
@@ -55,7 +55,7 @@
           },
           {
             "type": "p",
-            "text": "My role covers the analyst's side of the work: deciding what each KPI should count, setting the rules that reject bad records, comparing carriers within the same lane and mode, checking totals against the source file, and turning the result into a next step an operations team could act on. AI tools helped write the code. Building the Power BI report is my next stage."
+            "text": "My role covers the analyst's side of the work: deciding what each KPI should count, setting the rules that reject bad records, comparing carriers within the same lane and mode, checking totals against the source file, and turning the result into a next step an operations team could act on. AI tools helped write the code."
           }
         ]
       },
@@ -88,8 +88,7 @@
               },
               {
                 "title": "Report",
-                "detail": "Interactive prototype; Power BI next",
-                "pending": true
+                "detail": "Interactive web report with live filters"
               }
             ]
           },
@@ -215,15 +214,14 @@
         ]
       },
       {
-        "title": "Limitations",
+        "title": "Scope and assumptions",
         "blocks": [
           {
             "type": "list",
             "items": [
-              "The data is generated, so it proves the method, not anything about real carriers.",
+              "The data is generated, so the results show the method and don't describe real carriers.",
               "Some lane and carrier combinations have fewer than ten deliveries. Those are prompts to investigate, not conclusions.",
-              "There are no invoice line items, partial deliveries or tracking events, so the model can't explain why a cost ran over.",
-              "The Power BI report, Power Query steps and DAX measures are in progress. The report above is a web prototype, not Power BI."
+              "There are no invoice line items, partial deliveries or tracking events, so the model shows where a cost ran over, not why."
             ]
           }
         ]
@@ -250,9 +248,39 @@
         "basis": "Totals tested against the same SQLite model"
       },
       {
-        "claim": "Power BI, Power Query and DAX",
+        "claim": "Power BI version of the report",
         "status": "In progress",
-        "basis": "Not yet built or validated"
+        "basis": "Uses the same model and KPI definitions"
+      }
+    ],
+    "method": [
+      {
+        "area": "Product decisions I owned",
+        "detail": "The question to answer, and stopping at a recommendation to review one lane instead of ranking carriers overall."
+      },
+      {
+        "area": "Requirements I defined",
+        "detail": "Written definitions for each KPI, and the rules that reject a bad record."
+      },
+      {
+        "area": "Technical decisions I evaluated",
+        "detail": "One row per shipment in a star schema, and costs stored as whole cents so totals reconcile exactly."
+      },
+      {
+        "area": "AI-assisted implementation",
+        "detail": "AI tools helped write the Python, SQL and web report."
+      },
+      {
+        "area": "Testing and validation",
+        "detail": "Eight broken records planted on purpose, and every KPI recalculated from the raw file."
+      },
+      {
+        "area": "Deployment and maintenance",
+        "detail": "It runs on demand with simulated data."
+      },
+      {
+        "area": "Lessons learned",
+        "detail": "Most reporting arguments are about the denominator, so define it before writing the query."
       }
     ]
   },
@@ -260,10 +288,10 @@
     "slug": "venture-odyssey",
     "number": "02",
     "name": "Venture Odyssey",
-    "tag": "SaaS implementation",
+    "tag": "Own SaaS product · Product operations",
     "status": "In development",
     "inProgress": true,
-    "cardStat": "React · React Native · FastAPI · PostgreSQL",
+    "cardStat": "15+ sign-ups · 100+ quests (self-reported)",
     "disclosure": "Self-directed product, Aug 2026 to present. The case study focuses on implementation and product operations. Usage figures are my own counts, not audited results.",
     "finance": false,
     "facts": [
@@ -277,7 +305,7 @@
       },
       {
         "label": "Relevant to",
-        "value": "SaaS Implementation Specialist, Business Systems Analyst, Technical and Product Operations"
+        "value": "Implementation, technical onboarding, product operations"
       }
     ],
     "metrics": [
@@ -386,7 +414,7 @@
           },
           {
             "type": "p",
-            "text": "I direct AI coding tools to build it. My part is deciding what “done” means, keeping web and mobile consistent, and refusing to close an issue until it has been reproduced, fixed and retested."
+            "text": "I use AI coding tools to speed up the build. My part is deciding what “done” means, keeping web and mobile consistent, and refusing to close an issue until it has been reproduced, fixed and retested."
           }
         ]
       },
@@ -446,14 +474,14 @@
         ]
       },
       {
-        "title": "Limitations",
+        "title": "Scope and assumptions",
         "blocks": [
           {
             "type": "list",
             "items": [
-              "This is my own product, not an implementation for an enterprise customer.",
-              "Development is AI-assisted. I direct, review and test the work rather than writing every line by hand.",
-              "iOS and Android are part of the build scope. This page does not claim an app store release."
+              "Venture Odyssey is my own product, so I set the requirements as well as testing against them.",
+              "Development is AI-assisted. I set the requirements, direct the work and test the result.",
+              "The public release is the web version. iOS and Android are part of the build scope."
             ]
           }
         ]
@@ -491,7 +519,75 @@
         "basis": "Shows the method, not a logged test run"
       }
     ],
-    "extendsProject": true
+    "extendsProject": true,
+    "method": [
+      {
+        "area": "Product decisions I owned",
+        "detail": "Who it is for (first-time founders), showing one clear next step at a time, and asking users to talk to real customers before they build."
+      },
+      {
+        "area": "Requirements I defined",
+        "detail": "Onboarding goes from the user’s idea, to an account, to a first route. Progress must still be there after signing out and back in, on any device."
+      },
+      {
+        "area": "Technical decisions I evaluated",
+        "detail": "I chose one shared FastAPI and PostgreSQL backend for web and mobile, so a user’s progress is stored in one place."
+      },
+      {
+        "area": "AI-assisted implementation",
+        "detail": "AI coding tools sped up development by writing code from tasks I scoped. I reviewed how it behaved and tested it before accepting it."
+      },
+      {
+        "area": "Testing and validation",
+        "detail": "I walk the full journey: onboarding, sign-in, completing a quest and returning to saved progress. A defect is reproduced before it is fixed, and retested before it is closed."
+      },
+      {
+        "area": "Deployment and maintenance",
+        "detail": "The web version is live, with public privacy, terms, refund and support pages."
+      },
+      {
+        "area": "Lessons learned",
+        "detail": "Most of the work is what users never see, such as keeping their data secure and getting tests to pass in production."
+      }
+    ],
+    "work": [
+      {
+        "area": "Onboarding workflow",
+        "detail": "Three steps: starting point, account, first route",
+        "status": "Verified",
+        "basis": "Live site and screenshot"
+      },
+      {
+        "area": "Deployment",
+        "detail": "Public web release",
+        "status": "Verified",
+        "basis": "Live site"
+      },
+      {
+        "area": "Privacy and data management",
+        "detail": "Privacy, terms, refund and support pages. Data export, deletion and recovery are on the release checklist",
+        "status": "Self-reported",
+        "basis": "The pages are public. I can walk through the checklist"
+      },
+      {
+        "area": "Sign-in and saved progress",
+        "detail": "Account creation, login and restoring a user’s place",
+        "status": "Self-reported",
+        "basis": "Login is public. I can demo the full journey"
+      },
+      {
+        "area": "Error investigation",
+        "detail": "Reproduce, rank, fix, retest",
+        "status": "Self-reported",
+        "basis": "I can walk through a defect from report to retest"
+      },
+      {
+        "area": "Technical documentation",
+        "detail": "Functional specs, acceptance criteria and test procedures",
+        "status": "Self-reported",
+        "basis": "Example acceptance test below"
+      }
+    ]
   },
   {
     "slug": "maelstrom",
@@ -514,7 +610,7 @@
       },
       {
         "label": "Relevant to",
-        "value": "BI and Data Analyst, Business Systems Analyst, Technical Operations Analyst"
+        "value": "Data analysis, product operations, quality assurance"
       }
     ],
     "metrics": [
@@ -670,13 +766,13 @@
         ]
       },
       {
-        "title": "Limitations",
+        "title": "Scope and assumptions",
         "blocks": [
           {
             "type": "list",
             "items": [
-              "The 600+ figure is the project's reported suite size. Development is AI-assisted, and I don't claim to have written every test by hand.",
-              "The SQL is shown without its results, and no conversion figures are claimed from it.",
+              "The 600+ figure is the project's reported suite size. Development, including the tests, is AI-assisted.",
+              "The SQL is shown for its design. Its results aren't published.",
               "Activation and engagement include the newest sign-ups, so the most recent two weeks read low until those users have had their full window.",
               "Historical simulations depend on data quality and modeled costs, and they don't predict future results."
             ]
@@ -715,18 +811,86 @@
         "basis": "My query for Maelstrom. Its logic was checked on PostgreSQL 16 with made-up rows"
       }
     ],
-    "extendsProject": true
+    "extendsProject": true,
+    "method": [
+      {
+        "area": "Product decisions I owned",
+        "detail": "Keeping the product to historical review. Live signals bring legal and regulatory costs that outweighed the benefit at this stage."
+      },
+      {
+        "area": "Requirements I defined",
+        "detail": "Every result shows its sample size, data quality and modeled costs, and says so when the evidence is too thin."
+      },
+      {
+        "area": "Technical decisions I evaluated",
+        "detail": "I chose a rules-based system for the coach’s explanations, so the same result always gets the same explanation and can be audited."
+      },
+      {
+        "area": "AI-assisted implementation",
+        "detail": "AI coding tools sped up development by writing code and tests from tasks I scoped. I checked results against known answers before accepting them."
+      },
+      {
+        "area": "Testing and validation",
+        "detail": "Fixed test data with known answers, plus a regression suite of 600+ tests by my own count. If a number moves, a test should say so."
+      },
+      {
+        "area": "Deployment and maintenance",
+        "detail": "Hosted on Render, with historical market data from Massive. I now maintain it on the side."
+      },
+      {
+        "area": "Lessons learned",
+        "detail": "Knowing where to stop matters. A smaller product that is honest about its evidence is easier to run and to trust."
+      }
+    ],
+    "work": [
+      {
+        "area": "Data validation",
+        "detail": "Checks for gaps and duplicates, with a quality score on each result",
+        "status": "Verified",
+        "basis": "Strategy Desk screenshot"
+      },
+      {
+        "area": "Usage limits",
+        "detail": "A weekly replay allowance on the free plan",
+        "status": "Verified",
+        "basis": "Strategy Desk screenshot"
+      },
+      {
+        "area": "Deployment",
+        "detail": "Public web release on Render",
+        "status": "Verified",
+        "basis": "Live site"
+      },
+      {
+        "area": "Third-party integration",
+        "detail": "Historical price data from the Massive API",
+        "status": "Self-reported",
+        "basis": "Private code. I can explain the design"
+      },
+      {
+        "area": "Quality assurance",
+        "detail": "Regression suite run against fixed test data",
+        "status": "Self-reported",
+        "basis": "I can walk through the test approach"
+      },
+      {
+        "area": "Reporting",
+        "detail": "Weekly cohort query across users, usage and subscriptions",
+        "status": "Self-reported",
+        "basis": "Query shown below"
+      }
+    ]
   },
   {
     "slug": "ai-assisted-workflows",
     "number": "04",
-    "name": "AI-Assisted Workflow Execution",
-    "tag": "Operations · Automation",
+    "name": "Workflow Design and Verification",
+    "tag": "Operations · Process design",
     "status": "Working method",
     "inProgress": false,
-    "summary": "How I turn a vague request into scoped tasks, hand the right parts to AI agents, and check the output against source data before anyone relies on it.",
+    "summary": "How I turn a vague request into scoped work with clear pass and fail criteria, decide what a person or an AI tool should do, and check the result before anyone relies on it.",
     "cardStat": "4 workflows · 14 campaigns coordinated",
-    "disclosure": "This describes how I work, with examples from my own projects. It is not a claim of an automation system deployed at an enterprise.",
+    "disclosure": "This describes how I work, with examples from my own projects and business.",
     "finance": false,
     "facts": [
       {
@@ -739,7 +903,7 @@
       },
       {
         "label": "Relevant to",
-        "value": "AI Workflow Automation Specialist, Technical and Product Operations, SaaS Implementation"
+        "value": "Business operations, product operations, implementation"
       }
     ],
     "metrics": [
@@ -923,14 +1087,14 @@
         ]
       },
       {
-        "title": "Limitations",
+        "title": "Scope and assumptions",
         "blocks": [
           {
             "type": "list",
             "items": [
-              "The loop is a working practice, not a deployed enterprise platform.",
+              "The loop is a way of working, not a software platform.",
               "The GrowAdvisor figures are self-reported from a business I founded and ran from June to September 2025.",
-              "I haven't published efficiency percentages, because I only share a number when I can also show how it was measured."
+              "I share a number only when I can also show how it was measured."
             ]
           }
         ]
@@ -959,7 +1123,7 @@
       {
         "claim": "Execution loop and risk controls",
         "status": "Illustrative",
-        "basis": "Describes a practice, not a deployed system"
+        "basis": "Describes how I work"
       }
     ]
   }

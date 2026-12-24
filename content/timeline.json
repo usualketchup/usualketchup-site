@@ -1,40 +1,56 @@
 [
   {
+    "id": "venture-odyssey",
+    "type": "product",
     "when": "Aug 2026–now",
     "title": "Founder & Product Builder, Venture Odyssey",
     "detail": "Requirements, acceptance criteria and AI-assisted delivery for a web and mobile SaaS product"
   },
   {
+    "id": "maelstrom",
+    "type": "product",
     "when": "Apr 2026–now",
     "title": "Founder & Product Builder, Maelstrom",
     "detail": "Historical market-research platform, maintained as a side project"
   },
   {
+    "id": "priority1",
+    "type": "employment",
     "when": "Jan–Mar 2026",
     "title": "Territory Manager, Priority1",
     "detail": "LTL and FTL freight: shipping needs, quotes, account setup and service follow-up, using a TMS, SQL and CRM"
   },
   {
+    "id": "elevated-tech",
+    "type": "employment",
     "when": "Oct 2025–Jan 2026",
     "title": "Enrollment Advisor, Elevated Tech",
     "detail": "CRM pipeline tracking and onboarding handoffs"
   },
   {
+    "id": "growadvisor",
+    "type": "business",
     "when": "Jun–Sep 2025",
     "title": "Founder, GrowAdvisor",
     "detail": "Four operational workflows, 14 campaigns and the procedures behind them"
   },
   {
+    "id": "aba-shine",
+    "type": "employment",
     "when": "May 2024–Mar 2025",
     "title": "Behavioral Health Technician, ABA Shine",
     "detail": "Recorded behavioral data and reported trends to supervising clinicians"
   },
   {
+    "id": "google-pm",
+    "type": "education",
     "when": "Dec 2025",
     "title": "Google Project Management Certificate",
     "detail": "Professional certificate"
   },
   {
+    "id": "berkeley",
+    "type": "education",
     "when": "May 2024",
     "title": "B.A. Cognitive Science, UC Berkeley",
     "detail": "Coursework included STAT 134: Concepts of Probability"

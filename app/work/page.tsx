@@ -3,10 +3,10 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CaseStudyCard from "@/components/CaseStudyCard";
-import { caseStudies } from "@/content";
+import { caseStudies, featured } from "@/content";
 
 const description =
-  "Four case studies in freight analytics, SaaS implementation, SQL and quality assurance, and AI-assisted workflows, with each claim labeled by how it was verified.";
+  "Four case studies in freight analytics, product operations, SQL and quality assurance, and workflow design, with each claim labeled by how it was verified.";
 
 export const metadata: Metadata = {
   title: "Case studies",
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 
 // Which case study to open first for each role.
 const guide = [
-  ["Logistics Systems / TMS Analyst", ["freight-operations-analytics"]],
-  ["SaaS Implementation Specialist", ["venture-odyssey", "ai-assisted-workflows"]],
-  ["Business Systems Analyst", ["venture-odyssey", "freight-operations-analytics"]],
-  ["BI and Data Analyst", ["freight-operations-analytics", "maelstrom"]],
-  ["AI Workflow Automation Specialist", ["ai-assisted-workflows", "maelstrom"]],
-  ["Technical and Product Operations", ["venture-odyssey", "ai-assisted-workflows"]],
+  ["Implementation and technical onboarding", ["venture-odyssey", "freight-operations-analytics"]],
+  ["Business operations", ["ai-assisted-workflows", "freight-operations-analytics"]],
+  ["Product operations", ["venture-odyssey", "maelstrom"]],
+  ["Business systems and data analysis", ["freight-operations-analytics", "maelstrom"]],
+  ["Logistics and TMS", ["freight-operations-analytics"]],
+  ["Early-stage startups", ["venture-odyssey", "maelstrom"]],
 ] as const;
 
 export default function Work() {
@@ -32,7 +32,7 @@ export default function Work() {
       <main id="main">
         <header className="page-head">
           <h1>Case studies</h1>
-          <p>Each one covers the problem, the approach, the evidence and the limits. Every claim is labeled as verified, self-reported, illustrative or in progress.</p>
+          <p>Each one covers the problem, the approach, the evidence and the scope. Every claim is labeled as verified, self-reported, illustrative or in progress.</p>
         </header>
         <section className="section" style={{ paddingBottom: 96 }} aria-label="All case studies">
           <div className="cards two">{caseStudies.map((c) => <CaseStudyCard key={c.slug} study={c} />)}</div>
@@ -51,6 +51,12 @@ export default function Work() {
               </div>
             ))}
           </div>
+          {featured.map((p) => (
+            <Link key={p.slug} href={`/work/${p.slug}`} className="also">
+              <span>Personal project: <b>{p.name}</b></span>
+              <span>{p.summary}</span>
+            </Link>
+          ))}
         </section>
       </main>
       <Footer />

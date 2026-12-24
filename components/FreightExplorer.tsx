@@ -112,7 +112,7 @@ export default function FreightExplorer() {
           </div>
         </>
       )}
-      <p>All carriers and shipments are fictional. This is a web prototype, not a Power BI report. Check the number of loads before comparing small groups.</p>
+      <p>All carriers and shipments are fictional. Check the number of loads before comparing small groups.</p>
     </div>
   );
 }

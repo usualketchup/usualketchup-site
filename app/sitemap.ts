@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { caseStudies, featured } from "@/content";
+import { audiences, caseStudies, featured } from "@/content";
 import { siteUrl } from "@/content/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const work = [...caseStudies, ...featured].map((c) => `/work/${c.slug}`);
-  return ["", "/work", ...work].map((path) => ({ url: `${siteUrl}${path}` }));
+  return ["", ...audiences.map((a) => `/${a.slug}`), "/work", ...work].map((path) => ({ url: `${siteUrl}${path}` }));
 }
